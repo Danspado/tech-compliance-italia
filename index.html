@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Compliance Italia | Consulenza Marcatura CE, EMC, Safety, Macchine e Medicale</title>
+  <meta name="description" content="Consulenza tecnica per PMI e startup hardware in Italia: Marcatura CE, EMC, LVD, RED, Direttiva Macchine, Medicale, Design Review, Pre-compliance e Fascicolo Tecnico. Remoto Italia + Lab Pisa." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <style>
+    :root {
+      --navy: #0a192f;
+      --navy-light: #112240;
+      --cyan: #00d4ff;
+      --cyan-dark: #0099cc;
+      --slate: #475569;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+    }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--white);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--cyan); }
+    .btn-nav {
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .btn-nav:hover { background: #33ddff; color: var(--navy); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #061020 0%, var(--navy) 60%, #0f2942 100%);
+      color: var(--white);
+      padding: 84px 20px 76px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:hover { background: #33ddff; transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero-card {
+      background: rgba(17, 34, 64, 0.85);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .hero-card h3 {
+      color: var(--cyan);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+    .hero-card ul { list-style: none; display: grid; gap: 10px; }
+    .hero-card li {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .hero-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section { padding: 72px 20px; }
+    .bg-light { background: var(--light); }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .section-header { max-width: 680px; margin-bottom: 40px; }
+    .section-tag {
+      color: var(--cyan-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .section-header p { color: var(--slate); font-size: 1.02rem; }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--cyan-dark);
+      box-shadow: 0 10px 24px rgba(10, 25, 47, 0.06);
+    }
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(0, 212, 255, 0.14);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .card p { color: var(--slate); font-size: 0.96rem; }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Mode Banner */
+    .mode-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      border: 1px solid rgba(0, 212, 255, 0.25);
+    }
+    .mode-item h3 { color: var(--cyan); font-size: 1.05rem; margin-bottom: 8px; }
+    .mode-item p { color: #cbd5e1; font-size: 0.95rem; }
+
+    /* Contact */
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .contact-box h2 { color: var(--navy); margin-bottom: 12px; }
+    .contact-box p { color: var(--slate); margin-bottom: 24px; }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .btn-dark:hover { background: var(--navy-light); }
+
+    /* Footer */
+    footer {
+      background: #061020;
+      color: #94a3b8;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      nav a:not(.btn-nav) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.jpg" alt="Logo Tech Compliance Italia" />
+        <span>Tech Compliance Italia</span>
+      </a>
+      <nav>
+        <a href="#ambiti">Ambiti</a>
+        <a href="#servizi">Servizi</a>
+        <a href="#modalita">Modalità</a>
+        <a href="#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">Consulenza Tecnica B2B • Mercato Italiano</div>
+        <h1>Conformità di prodotto, <span>Marcatura CE</span>, EMC e Safety senza sorprese in laboratorio.</h1>
+        <p>Affianchiamo PMI manifatturiere, uffici R&amp;D e startup hardware dal <strong>Design Review</strong> alla <strong>Pre-compliance</strong> fino alla chiusura del <strong>Fascicolo Tecnico</strong>.</p>
+        <div class="hero-actions">
+          <a href="#contatti" class="btn-primary">Richiedi una pre-analisi</a>
+          <a href="#servizi" class="btn-secondary">Scopri i servizi</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>In sintesi</h3>
+        <ul>
+          <li>Marcatura CE: EMC, LVD, RED, RoHS</li>
+          <li>Direttiva &amp; Regolamento Macchine</li>
+          <li>Dispositivi Medicali (MDR / elettromedicale)</li>
+          <li>Design Review &amp; Pre-compliance</li>
+          <li>Remoto tutta Italia + presenza Lab Pisa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambiti" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Ambiti Normativi</div>
+        <h2>Supporto verticale su elettronica, macchine e medicale</h2>
+        <p>Un unico interlocutore tecnico capace di unire conoscenza normativa, competenza elettronica e concretezza da laboratorio.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Elettronica, IoT &amp; Radio</h3>
+          <p>Percorsi di conformità per schede elettroniche, dispositivi industriali, sistemi IoT e prodotti con moduli radio integrati.</p>
+          <div class="pills">
+            <span class="pill">EMC 2014/30/UE</span>
+            <span class="pill">LVD 2014/35/UE</span>
+            <span class="pill">RED 2014/53/UE</span>
+            <span class="pill">RoHS</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Macchine, Robotica &amp; Automazione</h3>
+          <p>Valutazione dei rischi, sicurezza elettrica e funzionale per macchine, quasi-macchine e sistemi robotici/automatizzati.</p>
+          <div class="pills">
+            <span class="pill">Dir. Macchine 2006/42/CE</span>
+            <span class="pill">Reg. (UE) 2023/1230</span>
+            <span class="pill">Safety</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Dispositivi Medicali</h3>
+          <p>Affiancamento tecnico e documentale su dispositivi medicali, elettromedicali e tecnologie assistive.</p>
+          <div class="pills">
+            <span class="pill">MDR (UE) 2017/745</span>
+            <span class="pill">Sicurezza Elettromedicale</span>
+            <span class="pill">Fascicolo Tecnico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servizi">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Catalogo Servizi</div>
+        <h2>Dalla progettazione al superamento delle prove</h2>
+        <p>Pacchetti chiari a progetto (o consulenza a giornate/ore) calibrati sullo stato di avanzamento del tuo prodotto.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>Pre-analisi Normativa &amp; Roadmap CE</h3>
+          <p>Identificazione delle direttive/regolamenti applicabili e delle norme armonizzate, definizione del piano prove e checklist documentale completa prima di avviare spese di certificazione.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>Design Review (EMC &amp; Safety by Design)</h3>
+          <p>Revisione tecnica di schemi, layout PCB, cablaggi e architettura elettromeccanica in fase di prototipo per prevenire criticità di emissioni, immunità e sicurezza elettrica.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>Analisi dei Rischi &amp; Fascicolo Tecnico</h3>
+          <p>Redazione o revisione della valutazione dei rischi, strutturazione completa del Fascicolo Tecnico, verifica etichettatura/manualistica e Dichiarazione di Conformità UE.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <h3>Pre-Compliance &amp; Assistenza in Laboratorio</h3>
+          <p>Preparazione setup e campioni di prova, supporto durante i test EMC/Safety (anche in presenza presso laboratorio a Pisa) e gestione tecnica delle eventuali non conformità.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modalita" class="bg-light">
+    <div class="container">
+      <div class="mode-box">
+        <div class="mode-item">
+          <h3>Remoto su tutta Italia</h3>
+          <p>Collaborazione agile con uffici tecnici, R&amp;D e PMI in tutta Italia tramite call operative, revisioni documentali e design review condivise.</p>
+        </div>
+        <div class="mode-item">
+          <h3>Presenza in Laboratorio (Pisa)</h3>
+          <p>Disponibilità per affiancamento diretto in presenza presso laboratorio a Pisa durante le sessioni di prova EMC e Safety.</p>
+        </div>
+        <div class="mode-item">
+          <h3>Formula Flessibile</h3>
+          <p>Preferibilmente pacchetti a progetto con perimetro e deliverable definiti; valutabili anche incarichi a giornate o pacchetti ore.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="container">
+      <div class="contact-box">
+        <div class="section-tag">Contatti</div>
+        <h2>Hai un prodotto da certificare o una prova EMC in programma?</h2>
+        <p>Scrivici indicando tipologia di prodotto e fase attuale (idea, prototipo, pre-serie): ti rispondiamo con un primo inquadramento operativo.</p>
+        <div class="contact-actions">
+          <a href="https://www.linkedin.com/company/tech-compliance-italia/" target="_blank" rel="noopener" class="btn-primary">Scrivici su LinkedIn</a>
+          <!-- EMAIL_LINK_PLACEHOLDER -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Tech Compliance Italia — Consulenza Conformità di Prodotto, Marcatura CE, EMC &amp; Safety (Italia).</p>
+  </footer>
+
+</body>
+</html>
