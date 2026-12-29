@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulenza EMC e Design Review PCB | Tech Compliance Italia</title>
+  <meta name="description" content="Design Review EMC preventiva su schemi elettrici, stackup PCB, masse, filtri e cablaggi per ridurre il rischio di fallimento in camera anecoica e ritardi." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Consulenza EMC e Design Review PCB | Tech Compliance Italia" />
+  <meta property="og:description" content="Design Review EMC preventiva su schemi elettrici, stackup PCB, masse, filtri e cablaggi per ridurre il rischio di fallimento in camera anecoica e ritardi." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Consulenza EMC e Design Review PCB | Tech Compliance Italia" />
+  <meta name="twitter:description" content="Design Review EMC preventiva su schemi elettrici, stackup PCB, masse, filtri e cablaggi per ridurre il rischio di fallimento in camera anecoica e ritardi." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/#service",
+        "name": "Consulenza EMC e Design Review PCB",
+        "serviceType": "Revisione progettuale EMC e Safety by Design",
+        "url": "https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/",
+        "description": "Analisi preventiva di schemi elettrici, stackup PCB, piani di massa, filtraggi di alimentazione, cablaggi e schermature per superare le prove EMC e Safety al primo tentativo.",
+        "areaServed": { "@type": "Country", "name": "Italia" },
+        "provider": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it/",
+          "email": "info@techcomplianceitalia.it",
+          "telephone": "+39 392 890 6731"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techcomplianceitalia.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Servizi", "item": "https://www.techcomplianceitalia.it/#servizi" },
+          { "@type": "ListItem", "position": 3, "name": "Consulenza EMC e Design Review", "item": "https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qual è il momento ideale per eseguire una Design Review EMC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'efficacia massima si ottiene in due momenti chiave: prima di chiudere lo schema elettrico e lo stackup PCB (quando modificare filtri, protezioni e numero di layer ha costo minimo) e subito prima dell'ordine dei prototipi di pre-serie, revisionando layout, connettori e cablaggi definitivi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quali file servono per avviare una revisione EMC e Safety?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Di norma richiediamo gli schemi elettrici in PDF, una vista dello stackup e dei layer critici PCB (o file Gerber/PDF layout), schema a blocchi con lunghezze cavi e interfacce esterne, specifiche dell'alimentatore e una breve descrizione delle norme EMC/Safety target."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Una Design Review garantisce automaticamente il superamento in camera anecoica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nessuna revisione teorica sostituisce la misura fisica finale, ma eliminare errori strutturali come piani di massa frammentati, loop di corrente elevati, decoupling assente o schermi mal terminati riduce drasticamente la probabilità di non conformità gravi e di costosi spin di PCB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Supportate anche l'analisi di un fallimento EMC già avvenuto in laboratorio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì. Analizziamo i grafici delle emissioni condotte e irradiate o l'esito delle prove di immunità (ESD, EFT/Burst, Surge), individuando le sorgenti probabili e proponendo modifiche correttive concrete su filtri, layout, cablaggi o firmware."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#ffffff" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00d4ff" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#ffffff" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00d4ff" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#ffffff" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00d4ff" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/">Guide Tecniche</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#servizi">Servizi</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Consulenza EMC e Design Review</span>
+        </nav>
+        <span class="badge">EMC &amp; Safety by Design &bull; Pre-Prototipo</span>
+        <h1>Consulenza EMC e Design Review su Schemi, PCB e Cablaggi</h1>
+        <p>Interveniamo prima del rilascio dei prototipi e della camera anecoica per correggere criticità di stackup, piani di massa, filtraggio, protezioni ESD/Surge e isolamento elettrico quando modificare costa poco.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <article class="article-body">
+          <p>La maggior parte delle bocciature in laboratorio EMC non nasce da fenomeni imprevedibili, ma da scelte di architettura, layout PCB e cablaggio che trasformano cavi esterni e fessure dello chassis in antenne efficienti. Una singola sessione di re-test in camera anecoica comporta costi diretti di laboratorio, nuovo giro di prototipazione PCB e settimane di ritardo sul time-to-market.</p>
+          <p>Il servizio di <strong>Design Review EMC e Safety</strong> di Tech Compliance Italia fornisce al tuo ufficio R&amp;D una revisione tecnica indipendente e azionabile: individuiamo le vulnerabilità concrete del progetto e proponiamo interventi ordinati per priorità, distinguendo ciò che è bloccante da ciò che può essere predisposto come opzione di tuning (footprint per filtri e soppressori).</p>
+
+          <h2>Criticità tecniche che intercettiamo in anticipo</h2>
+          <ul>
+            <li><strong>Stackup e percorsi di ritorno:</strong> layer di riferimento assenti o interrotti sotto segnali veloci, clock, linee differenziali (USB, Ethernet, HDMI, RS-485) o tracce PWM di potenza.</li>
+            <li><strong>Alimentazione switching e decoupling:</strong> aree di loop elevate su convertitori DC/DC buck/boost, scelta inadeguata di condensatori di disaccoppiamento e layout rumoroso verso connettori esterni.</li>
+            <li><strong>Filtraggio I/O e immunità transitori:</strong> assenza di induttanze di modo comune, filtri LC/pi-greco, diodi TVS o varistori posizionati correttamente sul punto di ingresso dei segnali esposti a ESD, EFT/Burst e Surge.</li>
+            <li><strong>Cablaggio e schermature:</strong> separazione insufficiente tra cavi potenza e segnale, uso improprio di pigtail sugli schermi anziché terminazione a 360°, collegamenti massa-chassis inadeguati.</li>
+            <li><strong>Aspetti di sicurezza elettrica integrata:</strong> verifica preliminare di distanze in aria (<em>clearance</em>) e superficiali (<em>creepage</em>), isolamento rinforzato, protezioni di sovracorrente e accessibilità parti in tensione.</li>
+          </ul>
+
+          <h2>Aree di verifica nel dettaglio</h2>
+          <div class="table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Area di progetto</th>
+                  <th>Fenomeni EMC / Safety correlati</th>
+                  <th>Intervento tipico di prevenzione</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Stackup e piani GND</strong></td>
+                  <td>Emissioni irradiate 30 MHz–1 GHz, crosstalk, suscettibilità RF</td>
+                  <td>Riferimento continuo, cucitura con via di massa, rimozione attraversamenti di split</td>
+                </tr>
+                <tr>
+                  <td><strong>Convertitori DC/DC e motori</strong></td>
+                  <td>Emissioni condotte 150 kHz–30 MHz e picchi irradiati</td>
+                  <td>Riduzione loop switching, snubber predisposti, filtri CM/DM su ingressi potenza</td>
+                </tr>
+                <tr>
+                  <td><strong>Connettori e porte esterne</strong></td>
+                  <td>Scariche ESD, EFT/Burst, Surge e correnti di modo comune</td>
+                  <td>Barriera di protezione al bordo PCB, filtraggio dedicato, grounding dello chassis</td>
+                </tr>
+                <tr>
+                  <td><strong>Involucro e cablaggi</strong></td>
+                  <td>Radiate, immunità irradiata, accoppiamento cavi interni</td>
+                  <td>Instradamento separato, continuità elettrica tra pannelli, ferriti e schermi 360°</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Deliverable del servizio</h2>
+          <div class="checklist-box">
+            <h3>Output operativo pronto per il tuo team hardware</h3>
+            <ul>
+              <li><strong>Report tecnico di Design Review:</strong> elenco strutturato delle criticità rilevate su schemi, PCB e cablaggi con riferimenti diretti ai componenti/net e livello di priorità (Critica / Alta / Consigliata).</li>
+              <li><strong>Proposte correttive implementabili:</strong> indicazioni pratiche su valori di partenza di filtri e TVS, predisposizione di piazzole opzionali (DNP) per velocizzare il tuning in pre-compliance e regole di layout.</li>
+              <li><strong>Valutazione preliminare configurazioni di prova:</strong> individuazione delle modalità operative critiche e dei criteri di prestazione da verificare prima del laboratorio.</li>
+              <li><strong>Sessione tecnica di debriefing:</strong> call operativa con i progettisti elettronici e meccanici per condividere ogni modifica e risolvere dubbi prima del freeze dei file Gerber.</li>
+            </ul>
+          </div>
+
+          <h2>Fasi operative</h2>
+          <ol class="steps-list">
+            <li>
+              <strong>Raccolta documentazione e obiettivi normativi</strong>
+              Definiamo il perimetro del prodotto, le norme EMC/Safety di riferimento (es. ambiente industriale vs residenziale) e le interfacce esterne reali.
+            </li>
+            <li>
+              <strong>Revisione di schemi elettrici e architettura</strong>
+              Analizziamo alimentazioni, sezioni switching, clock, interfacce cablate/radio, filtraggi e separazioni di isolamento in ottica preventiva.
+            </li>
+            <li>
+              <strong>Revisione layout PCB, cablaggi e chassis</strong>
+              Controlliamo continuità dei piani di massa, percorsi ad alta di/dt e dv/dt, posizionamento protezioni ESD/TVS, connettori e strategie di messa a terra.
+            </li>
+            <li>
+              <strong>Debriefing, tuning pre-compliance e supporto test</strong>
+              Condividiamo il report e, su richiesta, affianchiamo il team nelle misure preliminari pre-compliance o nella risoluzione di non conformità emerse in laboratorio terzo.
+            </li>
+          </ol>
+
+          <div class="callout">
+            <strong>Approccio pragmatico per R&amp;D:</strong> invece di bloccare un progetto con vincoli teorici irrealistici, distinguiamo le correzioni indispensabili prima della produzione dalle predisposizioni economiche (piazzole DNP) che ti salvano durante la sessione in laboratorio.
+          </div>
+
+          <h2>Domande frequenti</h2>
+          <div class="faq-list" style="margin:20px 0 36px;">
+            <details class="faq-item">
+              <summary>Qual è il momento ideale per eseguire una Design Review EMC?</summary>
+              <p>Prima del freeze dello schema elettrico e dello stackup PCB, e una seconda verifica rapida prima dell'invio in produzione dei prototipi di pre-serie, controllando layout finale, posizione connettori e cablaggi.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quali file servono per avviare una revisione EMC e Safety?</summary>
+              <p>Di norma bastano schemi elettrici in PDF, descrizione stackup e viste dei layer PCB (o Gerber/PDF layout), schema a blocchi con lunghezze cavi e interfacce, dati alimentatore e norme target.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Una Design Review garantisce automaticamente il superamento in camera anecoica?</summary>
+              <p>No, la prova fisica in laboratorio resta necessaria; tuttavia eliminare errori strutturali di layout, masse, filtraggio e schermatura abbatte sensibilmente il rischio di bocciature gravi e di riprogettazioni costose della scheda.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Supportate anche l'analisi di un fallimento EMC già avvenuto in laboratorio?</summary>
+              <p>Sì. Esaminiamo spettri e verbali di prova per risalire alle sorgenti probabili di emissione o ai percorsi di accoppiamento dell'immunità, definendo un piano mirato di azioni correttive su filtri, layout o cablaggi.</p>
+            </details>
+          </div>
+
+          <h2>Risorse e guide correlate</h2>
+          <div class="related-grid">
+            <article class="card">
+              <h3>Errori EMC sul PCB</h3>
+              <p>Guida tecnica sui difetti più comuni che portano al fallimento in camera anecoica.</p>
+              <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/" class="card-link">Leggi la guida &rarr;</a>
+            </article>
+            <article class="card">
+              <h3>Marcatura CE Elettronica</h3>
+              <p>Roadmap completa tra direttive EMC, LVD, RED e RoHS per il mercato UE.</p>
+              <a href="/servizi/marcatura-ce-elettronica-iot/" class="card-link">Vai al servizio &rarr;</a>
+            </article>
+            <article class="card">
+              <h3>Checklist Pre-Compliance</h3>
+              <p>20 controlli essenziali in PDF da spuntare prima di prenotare il laboratorio.</p>
+              <a href="/risorse/checklist-precompliance-ce-cra/" class="card-link">Scarica il PDF &rarr;</a>
+            </article>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Stai per mandare in stampa i prototipi PCB o prenotare la camera anecoica?</h2>
+            <p>Una revisione preventiva su schema e layout può evitare mesi di ritardo e spin hardware aggiuntivi. Confrontiamoci sul tuo progetto.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="mailto:info@techcomplianceitalia.it" class="btn-primary">info@techcomplianceitalia.it</a>
+            <a href="tel:+393928906731" class="btn-secondary">+39 392 890 6731</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Tech Compliance Italia</h3>
+        <p>Consulenza ingegneristica B2B per PMI manifatturiere, uffici R&amp;D e startup hardware: Marcatura CE, EMC, Safety, Regolamento Macchine (UE) 2023/1230, cybersecurity RED/CRA e dispositivi medicali MDR. Operativi su tutto il territorio nazionale.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+</body>
+</html>

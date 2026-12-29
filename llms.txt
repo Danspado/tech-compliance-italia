@@ -1,0 +1,32 @@
+# Tech Compliance Italia (TCI)
+
+> Consulenza ingegneristica B2B su tutto il territorio nazionale per la conformità normativa di prodotto: Marcatura CE, compatibilità elettromagnetica (EMC), sicurezza elettrica (LVD/Safety), Regolamento Macchine (UE) 2023/1230, cybersecurity di prodotto (RED art. 3.3 e Cyber Resilience Act), dispositivi medicali (MDR), Design Review, pre-compliance e Fascicolo Tecnico.
+
+Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a PMI manifatturiere italiane, uffici R&D e startup hardware. Non è un laboratorio accreditato né un Organismo Notificato: affianca le aziende dalla fase di progettazione fino al superamento delle prove presso laboratori terzi e alla chiusura documentale.
+
+## Servizi principali
+- [Marcatura CE Elettronica e IoT](https://www.techcomplianceitalia.it/servizi/marcatura-ce-elettronica-iot/): Pre-analisi normativa, direttive EMC 2014/30/UE, LVD 2014/35/UE, RED 2014/53/UE, RoHS 2011/65/UE e roadmap CE per prodotti elettronici e connessi.
+- [Consulenza EMC e Design Review](https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/): Revisione preventiva di schemi elettrici, stackup PCB, filtraggi, cablaggi e schermature per ridurre il rischio di non conformità in camera anecoica.
+- [Regolamento Macchine (UE) 2023/1230](https://www.techcomplianceitalia.it/servizi/regolamento-macchine-2023-1230/): Transizione dalla Direttiva 2006/42/CE al nuovo Regolamento Macchine (applicazione 20 gennaio 2027), sicurezza funzionale EN ISO 13849-1 e protezione contro la corruzione.
+- [Cybersecurity di Prodotto RED e CRA](https://www.techcomplianceitalia.it/servizi/cybersecurity-red-cra/): Adeguamento ai requisiti RED art. 3.3 (d/e/f) e al Cyber Resilience Act (Reg. UE 2024/2847), SBOM, hardening interfacce e vulnerability handling.
+- [Fascicolo Tecnico e Analisi dei Rischi](https://www.techcomplianceitalia.it/servizi/fascicolo-tecnico-analisi-rischi/): Valutazione dei rischi (EN ISO 12100), strutturazione Fascicolo Tecnico CE, manuali di istruzione e Dichiarazione di Conformità UE.
+- [Dispositivi Medicali e MDR](https://www.techcomplianceitalia.it/servizi/dispositivi-medicali-mdr/): Supporto tecnico alla conformità secondo Regolamento (UE) 2017/745, gestione del rischio ISO 14971 e requisiti IEC 60601-1 / IEC 60601-1-2 per apparecchi elettromedicali.
+
+## Guide tecniche
+- [Indice Guide Tecniche](https://www.techcomplianceitalia.it/guide/): Raccolta di guide operative su normative UE, progettazione EMC, Fascicolo Tecnico e cybersecurity di prodotto.
+- [Regolamento Macchine 2023/1230: cosa cambia nel 2027](https://www.techcomplianceitalia.it/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/)
+- [Errori EMC sul PCB: come superare la camera anecoica](https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/)
+- [Fascicolo Tecnico Marcatura CE: guida completa](https://www.techcomplianceitalia.it/guide/fascicolo-tecnico-marcatura-ce-guida-completa/)
+- [Cyber Resilience Act e RED 3.3: guida per PMI](https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/)
+
+## Risorse gratuite
+- [Landing Checklist Pre-Compliance CE, Macchine e CRA](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra/)
+- [Download diretto Checklist Pre-Compliance PDF](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra.pdf)
+
+## Informazioni e contatti ufficiali
+- Sito web: https://www.techcomplianceitalia.it
+- Email: info@techcomplianceitalia.it
+- Telefono: +39 392 890 6731
+- LinkedIn: https://www.linkedin.com/company/tech-compliance-italia/
+- Copertura: tutto il territorio nazionale (Italia)
+- Privacy: https://www.techcomplianceitalia.it/privacy/

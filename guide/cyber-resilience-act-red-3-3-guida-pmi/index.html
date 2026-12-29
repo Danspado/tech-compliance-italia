@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Resilience Act e RED 3.3: guida per PMI | TCI</title>
+  <meta name="description" content="Dalla Direttiva RED art. 3.3 (EN 18031) al Cyber Resilience Act (UE 2024/2847) del 2027: SBOM, firmware firmati e requisiti security-by-design per PMI." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Cyber Resilience Act e RED 3.3: guida per PMI | TCI" />
+  <meta property="og:description" content="Dalla Direttiva RED art. 3.3 (EN 18031) al Cyber Resilience Act (UE 2024/2847) del 2027: SBOM, firmware firmati e requisiti security-by-design per PMI." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cyber Resilience Act e RED 3.3: guida per PMI | TCI" />
+  <meta name="twitter:description" content="Dalla Direttiva RED art. 3.3 (EN 18031) al Cyber Resilience Act (UE 2024/2847) del 2027: SBOM, firmware firmati e requisiti security-by-design per PMI." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/#article",
+        "headline": "Cyber Resilience Act (CRA) e Direttiva RED art. 3.3: guida pratica per PMI e team embedded",
+        "description": "Dalla Direttiva RED art. 3.3 (EN 18031) al Cyber Resilience Act (UE 2024/2847) del 2027: SBOM, firmware firmati e requisiti security-by-design per PMI.",
+        "inLanguage": "it-IT",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/",
+        "image": "https://www.techcomplianceitalia.it/assets/og-banner.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.techcomplianceitalia.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guide Tecniche",
+            "item": "https://www.techcomplianceitalia.it/guide/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Cyber Resilience Act e RED 3.3",
+            "item": "https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Il Cyber Resilience Act si applica anche a prodotti senza Wi-Fi o Bluetooth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì. A differenza della Direttiva RED (limitata alle apparecchiature radio), il Cyber Resilience Act (UE 2024/2847) riguarda tutti i prodotti con elementi digitali — hardware e software — che prevedono una connessione diretta o indiretta a un altro dispositivo o a una rete, inclusi prodotti esclusivamente cablati (Ethernet, USB, bus industriali)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Chi è già conforme alla RED art. 3.3 (serie EN 18031) è automaticamente conforme al CRA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, anche se rappresenta un'ottima base tecnica. La RED si concentra sui controlli pre-immissione per proteggere rete, dati personali e frodi finanziarie. Il CRA estende il perimetro a tutti i prodotti digitali e aggiunge obblighi continuativi di ciclo di vita: SBOM, processo di vulnerability handling, aggiornamenti di sicurezza e segnalazione delle vulnerabilità attivamente sfruttate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Che cos'è la SBOM e va pubblicata apertamente?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Software Bill of Materials (SBOM) è l'elenco strutturato e leggibile da macchina di librerie, pacchetti, kernel e componenti software di terze parti inclusi nel firmware o nel software del prodotto. Non deve essere resa pubblica integralmente: va inclusa nella documentazione tecnica e usata internamente per tracciare e gestire rapidamente eventuali vulnerabilità."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quando conviene iniziare ad adeguare l'architettura hardware e firmware al CRA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subito per tutti i prodotti oggi in progettazione. Scegliere microcontrollori senza capacità di secure boot o memoria sufficiente per aggiornamenti firmati, oppure lasciare interfacce di debug aperte in produzione, può rendere molto costosa l'adeguazione a ridosso della piena applicazione del CRA prevista a dicembre 2027."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#FFFFFF" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00A8D6" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00A8D6" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00A8D6" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/" aria-current="page">Guide Tecniche</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/guide/">Guide Tecniche</a> &rsaquo; <span aria-current="page">Cyber Resilience Act e RED 3.3</span>
+      </nav>
+      <div class="section-tag">Cybersecurity di Prodotto &bull; Tempo di lettura: 8 min</div>
+      <h1>Cyber Resilience Act (CRA) e Direttiva RED art. 3.3: guida pratica per PMI e team embedded</h1>
+      <p>La cybersecurity è diventata un requisito vincolante della Marcatura CE. Come passare dai requisiti RED/EN 18031 alla piena applicazione del Cyber Resilience Act (UE 2024/2847) nel 2027 senza riprogettare l'hardware.</p>
+      <div class="pills">
+        <span class="pill">CRA UE 2024/2847</span>
+        <span class="pill">RED Art. 3.3 d/e/f</span>
+        <span class="pill">EN 18031</span>
+        <span class="pill">SBOM &amp; Firmware</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container article-body">
+
+    <div class="toc-box">
+      <strong>Indice dei contenuti</strong>
+      <ol>
+        <li><a href="#svolta">Perché la cybersecurity è entrata nella Marcatura CE</a></li>
+        <li><a href="#confronto">Tabella comparativa: Direttiva RED 3.3 vs Cyber Resilience Act</a></li>
+        <li><a href="#scelte-embedded">Cosa cambia su MCU, firmware e interfacce di produzione</a></li>
+        <li><a href="#sbom-patch">SBOM, aggiornamenti firmati e gestione delle vulnerabilità</a></li>
+        <li><a href="#roadmap">Roadmap pragmatica in 4 passi verso il dicembre 2027</a></li>
+        <li><a href="#checklist">Checklist security-by-design per il team R&amp;D</a></li>
+        <li><a href="#faq">Domande frequenti (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <p>Per anni la cybersecurity è stata percepita dalle PMI manifatturiere come un tema riservato ai reparti IT aziendali o ai server cloud. Con l'entrata in applicazione dei requisiti delegati della <strong>Direttiva RED (2014/53/UE, art. 3.3 lettere d, e, f)</strong> e con l'avvicinamento alla piena applicazione del <strong>Cyber Resilience Act (Regolamento UE 2024/2847)</strong> fissata a <strong>dicembre 2027</strong>, la sicurezza informatica di prodotto è diventata a tutti gli effetti un requisito della <strong>Marcatura CE</strong>.</p>
+
+    <p>Un prodotto hardware e firmware progettato oggi arriverà sul mercato o sarà ancora in produzione proprio a ridosso del 2027. Rimandare le scelte di <em>security-by-design</em> a prototipo congelato — scoprendo magari che il microcontrollore non dispone di spazio Flash per un bootloader con firma crittografica o che le porte di debug sono rimaste accessibili sull'involucro — comporta riprogettazioni costose e ritardi sulle consegne.</p>
+
+    <h2 id="svolta">1. Perché la cybersecurity è entrata nella Marcatura CE</h2>
+    <p>La spinta normativa europea nasce da un obiettivo preciso: fare in modo che i dispositivi connessi, industriali e consumer non siano immessi sul mercato con vulnerabilità note, password di default o assenza di meccanismi di aggiornamento. I tre requisiti già sperimentati da chi progetta dispositivi wireless sotto la <strong>Direttiva RED</strong> riguardano:</p>
+    <ul>
+      <li><strong>Art. 3.3 (d):</strong> prevenire danni alle reti o un uso improprio delle risorse di rete (standard armonizzato EN 18031-1);</li>
+      <li><strong>Art. 3.3 (e):</strong> tutelare i dati personali e la privacy dell'utente (standard EN 18031-2);</li>
+      <li><strong>Art. 3.3 (f):</strong> proteggere da frodi nei dispositivi che gestiscono denaro o valori monetari (standard EN 18031-3).</li>
+    </ul>
+    <p>Il <strong>Cyber Resilience Act (CRA)</strong> raccoglie questo impianto e lo trasforma in una regola orizzontale applicabile alla quasi totalità dei prodotti con elementi digitali immessi nel mercato UE, introducendo obblighi che non si fermano al giorno della vendita ma accompagnano l'intero periodo di supporto del prodotto.</p>
+
+    <h2 id="confronto">2. Tabella comparativa: Direttiva RED 3.3 vs Cyber Resilience Act</h2>
+    <p>La tabella seguente chiarisce le differenze operative tra i due quadri normativi e aiuta uffici R&amp;D e direzione tecnica a evitare duplicazioni o scoperture.</p>
+
+    <div class="table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Aspetto</th>
+            <th>RED art. 3.3 (d, e, f) / EN 18031</th>
+            <th>Cyber Resilience Act (UE 2024/2847)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Perimetro prodotti</strong></td>
+            <td>Solo apparecchiature radio (Wi-Fi, Bluetooth, cellulare, radio proprietarie)</td>
+            <td>Tutti i prodotti con elementi digitali (hardware e software), anche solo cablati o industriali</td>
+          </tr>
+          <tr>
+            <td><strong>Orizzonte temporale</strong></td>
+            <td>Conformità verificata al momento dell'immissione sul mercato</td>
+            <td>Conformità iniziale + obblighi continuativi per l'intero periodo di supporto</td>
+          </tr>
+          <tr>
+            <td><strong>Documentazione chiave</strong></td>
+            <td>Valutazione applicabilità, evidenze su asset di rete/dati, Fascicolo Tecnico RED</td>
+            <td>Analisi rischi cyber, documentazione tecnica estesa, <strong>SBOM</strong> e Dichiarazione di Conformità UE</td>
+          </tr>
+          <tr>
+            <td><strong>Gestione vulnerabilità</strong></td>
+            <td>Meccanismi tecnici di aggiornamento e gestione accessi</td>
+            <td>Processo formale di <em>vulnerability handling</em>, patch di sicurezza tempestive e notifiche obbligatorie agli enti competenti</td>
+          </tr>
+          <tr>
+            <td><strong>Classificazione del rischio</strong></td>
+            <td>Verifica basata sull'applicabilità d/e/f e sulle condizioni delle EN 18031</td>
+            <td>Classificazione in prodotti standard, importanti (Classe I/II) e critici con procedure di valutazione crescenti</td>
+          </tr>
+          <tr>
+            <td><strong>Relazione con Macchine</strong></td>
+            <td>Si applica ai moduli/dispositivi radio integrati</td>
+            <td>Complementare al requisito di protezione contro la corruzione del <a href="/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/">Regolamento Macchine 2023/1230</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Nota sulle scadenze del CRA:</strong> il Regolamento UE 2024/2847 prevede una tabella di marcia progressiva. Gli obblighi di segnalazione delle vulnerabilità attivamente sfruttate e degli incidenti gravi partono prima rispetto alla piena applicazione generale prevista a <strong>dicembre 2027</strong>. Per una PMI hardware è fondamentale definire subito la mappatura dei prodotti e il periodo di supporto pianificato.
+    </div>
+
+    <h2 id="scelte-embedded">3. Cosa cambia su MCU, firmware e interfacce di produzione</h2>
+    <p>Sul piano ingegneristico, la conformità alla cybersecurity non si risolve aggiungendo un disclaimer nel manuale d'uso. Per gli uffici tecnici e le realtà EMS che co-progettano schede elettroniche, gli interventi più efficaci — e meno onerosi se decisi in fase di architettura — riguardano:</p>
+    <ul>
+      <li><strong>Eliminazione delle credenziali di default:</strong> nessuna password statica condivisa tra tutti gli esemplari di una serie (come combinazioni predefinite in firmware). L'accesso va protetto con credenziali uniche per dispositivo o configurazione forzata al primo avvio.</li>
+      <li><strong>Chiusura delle interfacce di debug in produzione:</strong> interfacce come UART, JTAG, SWD o console di servizio usate durante lo sviluppo devono essere disabilitate logicamente o protette contro l'accesso fisico/logico negli esemplari destinati al mercato.</li>
+      <li><strong>Riduzione della superficie di attacco:</strong> disattivare servizi, porte TCP/UDP, protocolli legacy e interfacce non necessarie al caso d'uso dichiarato; proteggere le comunicazioni con cifratura standard aggiornata (es. TLS) evitando protocolli proprietari non verificati.</li>
+      <li><strong>Hardware idoneo alla sicurezza:</strong> verificare che il microcontrollore o il SoC disponga di memoria sufficiente, meccanismi di protezione da lettura firmware e supporto a bootloader sicuri e chiavi crittografiche gestite correttamente.</li>
+    </ul>
+
+    <h2 id="sbom-patch">4. SBOM, aggiornamenti firmati e gestione delle vulnerabilità</h2>
+    <p>Tre concetti diventano centrali nel lavoro quotidiano di chi sviluppa prodotti embedded e IoT:</p>
+    <ol class="steps-list">
+      <li><strong>Aggiornamenti firmware firmati (Secure Update):</strong> ogni meccanismo di aggiornamento (OTA o locale tramite USB/Ethernet) deve verificare l'autenticità e l'integrità del pacchetto prima dell'installazione, prevenendo downgrade non autorizzati verso versioni vulnerabili e gestendo in sicurezza eventuali interruzioni di alimentazione (rollback/dual bank).</li>
+      <li><strong>Software Bill of Materials (SBOM):</strong> un inventario strutturato e mantenuto nel tempo delle librerie open-source, RTOS, stack TCP/IP, driver e dipendenze di terze parti integrate nel firmware. Senza una SBOM aggiornata è impossibile accorgersi rapidamente se una nuova vulnerabilità nota (CVE) colpisce un lotto già consegnato ai clienti.</li>
+      <li><strong>Vulnerability Handling documentato:</strong> definire un canale pubblico chiaro (ad esempio un contatto di sicurezza nel manuale o sul sito aziendale) per ricevere segnalazioni da ricercatori o clienti, una procedura interna per valutare l'impatto della vulnerabilità, rilasciare la patch e informare gli utenti. Il tutto va raccordato con il <a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/">Fascicolo Tecnico CE</a> e il ciclo di vita di produzione.</li>
+    </ol>
+
+    <h2 id="roadmap">5. Roadmap pragmatica in 4 passi verso il dicembre 2027</h2>
+    <p>Per non bloccare lo sviluppo dei prodotti esistenti, le PMI tecnologiche possono affrontare la transizione RED/CRA in modo incrementale:</p>
+    <ul>
+      <li><strong>Passo 1 – Inventario e classificazione:</strong> censire tutti i prodotti connessi e digitali del portafoglio, individuando quali ricadono sotto RED art. 3.3, quali sotto Regolamento Macchine 2023/1230 e quali classi del CRA si applicano.</li>
+      <li><strong>Passo 2 – Analisi dei rischi e Gap Check:</strong> confrontare l'architettura hardware/firmware attuale con i requisiti essenziali (credenziali, porte di debug, cifratura, aggiornamenti, SBOM, periodo di supporto) evidenziando le azioni ad alta priorità.</li>
+      <li><strong>Passo 3 – Adeguamento in progettazione:</strong> integrare controlli cyber nella normale Design Review di prodotto insieme ai vincoli di <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/">EMC e Safety elettrica</a>, così da gestire un solo ciclo di revisione hardware/firmware.</li>
+      <li><strong>Passo 4 – Governance documentale e post-vendita:</strong> formalizzare le procedure di rilascio patch, conservazione della SBOM, aggiornamento del Fascicolo Tecnico e Dichiarazione di Conformità UE.</li>
+    </ul>
+
+    <h2 id="checklist">6. Checklist security-by-design per il team R&amp;D</h2>
+    <div class="checklist-box">
+      <h3>Requisiti minimi da verificare prima della produzione</h3>
+      <ul>
+        <li>Assenza di password uguali per tutti gli esemplari o hard-coded nel firmware.</li>
+        <li>Porte di debug (JTAG/SWD/UART) disabilitate o protette sugli esemplari di serie.</li>
+        <li>Aggiornamenti firmware autenticati e firmati crittograficamente, con protezione da interruzioni (fail-safe).</li>
+        <li>Servizi di rete e interfacce non essenziali disattivati per impostazione predefinita (<em>secure by default</em>).</li>
+        <li>Comunicazioni sensibili e dati personali protetti tramite crittografia standard aggiornata.</li>
+        <li>Prima versione della <strong>SBOM</strong> generata e collegata alla release firmware rilasciata in produzione.</li>
+        <li>Periodo di supporto di sicurezza definito esplicitamente e comunicato all'utente finale.</li>
+        <li>Canale di segnalazione vulnerabilità e procedura interna di rilascio patch formalizzati nel Fascicolo Tecnico.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <strong>Supporto dedicato:</strong> Tech Compliance Italia affianca uffici R&amp;D, PMI elettroniche e costruttori di macchine su tutto il territorio nazionale per impostare la conformità RED art. 3.3 e preparare la transizione al Cyber Resilience Act 2027 (consulenza ingegneristica B2B, non laboratorio accreditato né Organismo Notificato). Approfondisci il servizio: <a href="/servizi/cybersecurity-red-cra/">Cybersecurity di Prodotto RED &amp; CRA</a>.
+    </div>
+
+    <h2 id="faq">7. Domande frequenti (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Il Cyber Resilience Act si applica anche a prodotti senza Wi-Fi o Bluetooth?</summary>
+        <p>Sì. A differenza della Direttiva RED (limitata alle apparecchiature radio), il Cyber Resilience Act (UE 2024/2847) riguarda tutti i prodotti con elementi digitali — hardware e software — che prevedono una connessione diretta o indiretta a un altro dispositivo o a una rete, inclusi prodotti esclusivamente cablati (Ethernet, USB, bus industriali).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Chi è già conforme alla RED art. 3.3 (serie EN 18031) è automaticamente conforme al CRA?</summary>
+        <p>No, anche se rappresenta un'ottima base tecnica. La RED si concentra sui controlli pre-immissione per proteggere rete, dati personali e frodi finanziarie. Il CRA estende il perimetro a tutti i prodotti digitali e aggiunge obblighi continuativi di ciclo di vita: SBOM, processo di vulnerability handling, aggiornamenti di sicurezza e segnalazione delle vulnerabilità attivamente sfruttate.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Che cos'è la SBOM e va pubblicata apertamente?</summary>
+        <p>La Software Bill of Materials (SBOM) è l'elenco strutturato e leggibile da macchina di librerie, pacchetti, kernel e componenti software di terze parti inclusi nel firmware o nel software del prodotto. Non deve essere resa pubblica integralmente: va inclusa nella documentazione tecnica e usata internamente per tracciare e gestire rapidamente eventuali vulnerabilità.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quando conviene iniziare ad adeguare l'architettura hardware e firmware al CRA?</summary>
+        <p>Subito per tutti i prodotti oggi in progettazione. Scegliere microcontrollori senza capacità di secure boot o memoria sufficiente per aggiornamenti firmati, oppure lasciare interfacce di debug aperte in produzione, può rendere molto costosa l'adeguazione a ridosso della piena applicazione del CRA prevista a dicembre 2027.</p>
+      </details>
+    </div>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Verifica l'impatto di RED 3.3 e CRA 2027 sui tuoi prodotti</h2>
+            <p>Scarica la checklist PDF di pre-compliance CE &amp; CRA oppure richiedi un'analisi preliminare dei requisiti cyber per la tua linea hardware/IoT.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/risorse/checklist-precompliance-ce-cra/" class="btn-primary">Scarica la Checklist PDF</a>
+            <a href="/servizi/cybersecurity-red-cra/" class="btn-secondary">Vedi il servizio Cybersecurity</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Approfondimenti correlati</div>
+          <h2>Altre guide tecniche</h2>
+        </div>
+        <div class="related-grid">
+          <article class="card">
+            <div class="section-tag">Macchine</div>
+            <h3><a href="/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/">Regolamento Macchine (UE) 2023/1230: guida 2027</a></h3>
+            <p>Come il nuovo requisito di protezione contro la corruzione digitale impatta PLC, reti OT e analisi rischi.</p>
+            <a href="/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Documentazione CE</div>
+            <h3><a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/">Fascicolo Tecnico Marcatura CE: guida completa</a></h3>
+            <p>Dove e come integrare la documentazione di cybersecurity dentro il dossier tecnico CE.</p>
+            <a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">EMC &amp; Hardware</div>
+            <h3><a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/">Errori EMC su PCB e preparazione camera anecoica</a></h3>
+            <p>Evitare i fallimenti hardware ricorrenti combinando Design Review EMC, Safety e firmware di prova.</p>
+            <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

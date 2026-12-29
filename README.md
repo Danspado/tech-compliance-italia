@@ -1,0 +1,31 @@
+# Tech Compliance Italia (TCI)
+
+Sito ufficiale di **Tech Compliance Italia**: [https://www.techcomplianceitalia.it](https://www.techcomplianceitalia.it)
+
+Consulenza ingegneristica B2B su tutto il territorio nazionale per PMI manifatturiere, uffici R&D e startup hardware in ambito conformità normativa di prodotto: Marcatura CE, EMC, sicurezza elettrica, Regolamento Macchine (UE) 2023/1230, cybersecurity (RED art. 3.3 e Cyber Resilience Act), dispositivi medicali (MDR), Design Review, pre-compliance e Fascicolo Tecnico.
+
+## Struttura e pagine principali
+
+### Servizi
+- [Marcatura CE Elettronica e IoT](https://www.techcomplianceitalia.it/servizi/marcatura-ce-elettronica-iot/)
+- [Consulenza EMC e Design Review](https://www.techcomplianceitalia.it/servizi/consulenza-emc-design-review/)
+- [Regolamento Macchine (UE) 2023/1230](https://www.techcomplianceitalia.it/servizi/regolamento-macchine-2023-1230/)
+- [Cybersecurity di Prodotto RED e CRA](https://www.techcomplianceitalia.it/servizi/cybersecurity-red-cra/)
+- [Fascicolo Tecnico e Analisi dei Rischi](https://www.techcomplianceitalia.it/servizi/fascicolo-tecnico-analisi-rischi/)
+- [Dispositivi Medicali e MDR](https://www.techcomplianceitalia.it/servizi/dispositivi-medicali-mdr/)
+
+### Guide Tecniche
+- [Indice Guide Tecniche](https://www.techcomplianceitalia.it/guide/)
+- [Regolamento Macchine 2023/1230: cosa cambia nel 2027](https://www.techcomplianceitalia.it/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/)
+- [Errori EMC sul PCB: come superare la camera anecoica](https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/)
+- [Fascicolo Tecnico Marcatura CE: guida completa](https://www.techcomplianceitalia.it/guide/fascicolo-tecnico-marcatura-ce-guida-completa/)
+- [Cyber Resilience Act e RED 3.3: guida per PMI](https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/)
+
+### Risorse e policy
+- [Checklist Pre-Compliance CE, Macchine e CRA (PDF)](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra/)
+- [Informativa Privacy](https://www.techcomplianceitalia.it/privacy/)
+
+## Contatti ufficiali
+- Email: `info@techcomplianceitalia.it`
+- Telefono: `+39 392 890 6731`
+- LinkedIn: [Tech Compliance Italia](https://www.linkedin.com/company/tech-compliance-italia/)

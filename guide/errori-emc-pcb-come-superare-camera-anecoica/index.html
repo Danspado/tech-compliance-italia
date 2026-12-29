@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Errori EMC su PCB: come superare i test in camera | TCI</title>
+  <meta name="description" content="I 5 errori EMC più comuni su PCB, masse, cavi e alimentatori switching e come prepararli con Design Review e pre-compliance prima del laboratorio." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Errori EMC su PCB: come superare i test in camera | TCI" />
+  <meta property="og:description" content="I 5 errori EMC più comuni su PCB, masse, cavi e alimentatori switching e come prepararli con Design Review e pre-compliance prima del laboratorio." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Errori EMC su PCB: come superare i test in camera | TCI" />
+  <meta name="twitter:description" content="I 5 errori EMC più comuni su PCB, masse, cavi e alimentatori switching e come prepararli con Design Review e pre-compliance prima del laboratorio." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/#article",
+        "headline": "Errori EMC su PCB: come preparare scheda, cablaggi e setup per superare la camera anecoica",
+        "description": "I 5 errori EMC più comuni su PCB, masse, cavi e alimentatori switching e come prepararli con Design Review e pre-compliance prima del laboratorio.",
+        "inLanguage": "it-IT",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/",
+        "image": "https://www.techcomplianceitalia.it/assets/og-banner.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.techcomplianceitalia.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guide Tecniche",
+            "item": "https://www.techcomplianceitalia.it/guide/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Errori EMC su PCB e camera anecoica",
+            "item": "https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Una sessione di pre-compliance sostituisce le prove ufficiali in laboratorio accreditato?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. La pre-compliance è un'attività diagnostica e preventiva che consente di individuare emissioni anomale e punti deboli di immunità sul prototipo prima di prenotare le prove finali. Le verifiche formali a supporto della conformità normativa restano affidate al laboratorio accreditato o secondo le procedure previste dalla norma di prodotto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Perché aggiungere una ferrite su un cavo spesso non risolve un fallimento in camera anecoica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La ferrite attenua i disturbi di modo comune solo su un determinato intervallo di frequenza e non elimina la sorgente del rumore. Se il problema nasce da un piano di massa interrotto, da un loop di commutazione ampio o da una schermatura terminata con un pigtail lungo, il disturbo continua ad accoppiarsi sui cavi o a irradiare direttamente dal PCB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quando è il momento migliore per effettuare una Design Review EMC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il momento ideale è prima del congelamento dei file Gerber e dell'ordine della meccanica definitiva. Intervenire su schematico, stack-up, posizionamento dei filtri e terminazioni di schermo in questa fase riduce tempi e costi rispetto a modifiche post-prototipo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Che differenza c'è tra i criteri di prestazione A, B e C nelle prove di immunità EMC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nel criterio A il dispositivo mantiene il funzionamento normale entro le specifiche durante e dopo il disturbo. Nel criterio B è ammesso un degrado temporaneo durante la prova con ripristino automatico senza intervento dell'operatore. Nel criterio C è consentito un arresto temporaneo o reset purché il funzionamento sia ripristinabile manualmente senza danni."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#FFFFFF" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00A8D6" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00A8D6" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00A8D6" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/" aria-current="page">Guide Tecniche</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/guide/">Guide Tecniche</a> &rsaquo; <span aria-current="page">Errori EMC su PCB e camera anecoica</span>
+      </nav>
+      <div class="section-tag">EMC &amp; Hardware Design &bull; Tempo di lettura: 8 min</div>
+      <h1>Errori EMC su PCB: come preparare scheda, cablaggi e setup per superare la camera anecoica</h1>
+      <p>Perché la maggior parte dei fallimenti in laboratorio nasce da scelte di layout, filtraggio e preparazione prove risolvibili prima di congelare il prototipo — e come impostare una Design Review efficace.</p>
+      <div class="pills">
+        <span class="pill">EMC 2014/30/UE</span>
+        <span class="pill">PCB Layout</span>
+        <span class="pill">Pre-Compliance</span>
+        <span class="pill">Safety &amp; Isolation</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container article-body">
+
+    <div class="toc-box">
+      <strong>Indice dei contenuti</strong>
+      <ol>
+        <li><a href="#perche-si-fallisce">Perché si fallisce in camera anecoica</a></li>
+        <li><a href="#cinque-errori">I 5 errori EMC più frequenti su PCB e cablaggi</a></li>
+        <li><a href="#tabella-sintomi">Mappa rapida: sintomo in laboratorio, causa probabile e rimedio</a></li>
+        <li><a href="#safety-emc">L'equilibrio critico tra EMC e Safety elettrica sul PCB</a></li>
+        <li><a href="#caso-anonimizzato">Un caso tipico di intervento preventivo (anonimizzato)</a></li>
+        <li><a href="#checklist">Checklist pre-laboratorio EMC</a></li>
+        <li><a href="#faq">Domande frequenti (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <p>Prenotare una camera anecoica, arrivare in laboratorio con il prototipo montato e fermarsi al primo sweep per emissioni radiate oltre il limite o per un reset improvviso sotto scarica elettrostatica (ESD) è uno degli imprevisti più costosi nello sviluppo di un prodotto elettronico. Non si tratta soltanto della quota della giornata di prova: il costo maggiore è lo slittamento del lancio commerciale, la revisione forzata della scheda e la necessità di rifissare una nuova finestra di test.</p>
+
+    <p>La <strong>compatibilità elettromagnetica (EMC)</strong> non si "aggiunge" a prodotto chiuso con una ferrite o un foglio adesivo schermante. Si progetta nello stack-up del PCB, nella scelta degli stadi di alimentazione, nella gestione dei cavi esterni e nella definizione di un piano di prova ripetibile.</p>
+
+    <h2 id="perche-si-fallisce">1. Perché si fallisce in camera anecoica</h2>
+    <p>Le prove previste dalla <strong>Direttiva EMC 2014/30/UE</strong> (e dai capitoli EMC della Direttiva Radio RED 2014/53/UE o del Regolamento Macchine) coprono due grandi famiglie: le <strong>emissioni</strong> (condotte sui cavi di alimentazione/segnale e radiate in spazio aperto) e l'<strong>immunità</strong> (ESD, campi irradiati RF, transitori veloci Burst/EFT, Surge di linea, disturbi condotti e buchi di tensione). Quasi ogni non conformità può essere ricondotta a un meccanismo fisico preciso: un loop di corrente ad alta frequenza che funge da antenna, un accoppiamento di modo comune su un cavo esterno o un percorso di scarica ESD che attraversa circuiti logici sensibili.</p>
+
+    <h2 id="cinque-errori">2. I 5 errori EMC più frequenti su PCB e cablaggi</h2>
+
+    <h3>Errore 1 – Sottovalutare il percorso di ritorno delle correnti (Ground &amp; Return Path)</h3>
+    <p>Alle alte frequenze (anche per fronti digitali rapidi di segnali con clock modesto), la corrente di ritorno non segue il percorso di minima resistenza in continua, ma il percorso di <strong>minima induttanza</strong> immediatamente sotto la pista di andata. Quando un segnale veloce attraversa un taglio nel piano di massa, uno slot di isolamento o una serie densa di vias che spezzano il piano di riferimento, il loop di corrente si allarga drasticamente e trasforma la traccia in un'antenna dipolo o spira molto efficiente. Un layout pulito con piani di massa continui e condensatori di disaccoppiamento posizionati vicino ai pin di alimentazione vale molto più di filtri aggiunti all'ultimo minuto.</p>
+
+    <h3>Errore 2 – Cavi esterni non filtrati e schermature terminate con "pigtail"</h3>
+    <p>A frequenze comprese tra decine e poche centinaia di megahertz, la dimensione ridotta di un PCB compatto è spesso poco efficiente come antenna, mentre i <strong>cavi di alimentazione, bus di campo e I/O</strong> collegati al prodotto diventano vere antenne esterne che irradiano i disturbi di modo comune e captano i campi RF in immunità. Un errore ricorrente è terminare la calza schermata di un cavo raccogliendola in un cavetto lungo ("pigtail") saldato a massa: l'induttanza parassita di quel breve tratto vanifica gran parte dell'efficacia schermante. Le schermature vanno collegate a <strong>360° direttamente allo chassis metallico</strong> o al connettore schermato nel punto di ingresso dell'involucro, affiancate da filtraggio RC/LC/common-mode e protezioni TVS sugli I/O esposti.</p>
+
+    <h3>Errore 3 – Alimentatori switching scelti solo per costo o ingombro</h3>
+    <p>Un convertitore DC/DC interno o un modulo AC/DC acquistato senza valutarne il comportamento EMC sul carico reale può introdurre picchi intensi nelle <strong>emissioni condotte</strong> (tipicamente tra 150 kHz e 30 MHz) e armoniche che si propagano nei cablaggi. Area del loop caldo (<em>hot loop</em> tra condensatore di ingresso, switch e diodo/MOSFET sincrono), gestione del nodo di commutazione (SW) ad alto dV/dt e assenza di filtri EMI adeguati (condensatori X/Y, induttanze di modo comune dimensionate sulla saturazione alla corrente nominale) sono cause tipiche di bocciatura.</p>
+
+    <h3>Errore 4 – Arrivare in laboratorio accreditato senza pre-compliance</h3>
+    <p>Affrontare le prove ufficiali "al buio" sul primo prototipo assemblato significa usare una camera anecoica accreditata — risorsa costosa e con agende lunghe — per fare debugging di base. Una breve sessione di <strong>pre-compliance</strong> con analizzatore di spettro, sonde di campo vicino (near-field H/E) e LISN permette di localizzare i punti caldi sul PCB, confrontare rapidamente soluzioni di filtraggio e verificare il margine di sicurezza rispetto ai limiti normativi prima di impegnare il laboratorio ufficiale.</p>
+
+    <h3>Errore 5 – Piano di prova e setup improvvisati</h3>
+    <p>Non definire prima della prova quale firmware eseguire (modalità <em>worst-case</em> con tutti i driver, PWM, radio e comunicazioni attivi), quali lunghezze di cavo rappresentino la configurazione reale o quali <strong>criteri di prestazione (A, B, C)</strong> siano applicabili al dispositivo fa sprecare ore preziose in sala prove e rischia di generare report contestabili o incompleti per il Fascicolo Tecnico.</p>
+
+    <h2 id="tabella-sintomi">3. Mappa rapida: sintomo in laboratorio, causa probabile e rimedio</h2>
+    <div class="table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Prova / Sintomo</th>
+            <th>Causa fisica tipica</th>
+            <th>Intervento correttivo in progettazione</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Emissioni condotte (150 kHz – 30 MHz)</strong></td>
+            <td>Ripple switching, filtro di ingresso sottodimensionato, accoppiamento tra primario e chassis</td>
+            <td>Ottimizzare il filtro EMI (X/Y + common-mode choke), compattare hot loop, separare masse rumore/segnale</td>
+          </tr>
+          <tr>
+            <td><strong>Emissioni radiate (30 MHz – 1 GHz+)</strong></td>
+            <td>Correnti di modo comune sui cavi, piani di massa tagliati, fronti digitali non smorzati</td>
+            <td>Ripristinare piano di riferimento continuo, resistenze serie su clock/bus veloci, ferrite e filtro vicino ai connettori</td>
+          </tr>
+          <tr>
+            <td><strong>Immunità ESD (scarica contatto/aria)</strong></td>
+            <td>Percorso di scarica attraversa logica MCU; involucro con fessure o connettori esposti non protetti</td>
+            <td>Aggiungere TVS a bassa capacità sui pin I/O, guard ring / collegamento chassis controllato, verificare firmware watchdog</td>
+          </tr>
+          <tr>
+            <td><strong>Immunità Burst/EFT e Surge</strong></td>
+            <td>Ingressi di rete o segnale privi di soppressori e di coordinamento impedenze</td>
+            <td>Inserire varistori/TVS/GDT dimensionati per categoria di sovratensione, filtro di modo comune e routing separato ingresso/uscita</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="safety-emc">4. L'equilibrio critico tra EMC e Safety elettrica sul PCB</h2>
+    <p>Un aspetto spesso trascurato durante lo sbroglio del PCB è il compromesso tra esigenze EMC e requisiti di <strong>sicurezza elettrica (LVD 2014/35/UE)</strong>. Da un lato l'EMC spinge a mantenere masse compatte, condensatori di bypass tra primario e secondario (condensatori di classe Y) e schermi collegati a bassa impedenza; dall'altro la Safety elettrica (norme come EN IEC 62368-1, EN 61010-1 o EN 60204-1) impone distanze minime in aria (<strong>clearance</strong>) e superficiali (<strong>creepage</strong>) determinate dalla categoria di sovratensione (OVC), dal grado di inquinamento (PD2/PD3) e dall'indice CTI del laminato.</p>
+    <p>Sbagliare una sola di queste condizioni — ad esempio inserendo una vite metallica che riduce il clearance, un condensatore Y non certificato, un'asola (slot) fresata pensando che aumenti anche la distanza in aria o una terra di protezione (PE) fissata sopra vernice isolante — può provocare la bocciatura al test di rigidità dielettrica (Hi-Pot) o alla prova di guasto singolo (<em>single fault</em>). Risolvere insieme EMC e Safety durante la stessa Design Review evita re-spin doppi sul circuito stampato.</p>
+
+    <h2 id="caso-anonimizzato">5. Un caso tipico di intervento preventivo (anonimizzato)</h2>
+    <p>Consideriamo uno scenario ricorrente nell'elettronica industriale: una PMI deve qualificare un nuovo dispositivo alimentato da rete con interfaccia di comunicazione esterna e data di consegna già fissata con il cliente. Invece di prenotare subito la camera anecoica, l'ufficio tecnico avvia una <strong>Design Review preventiva</strong> su schemi, Gerber e cablaggi. Emerge una combinazione classica di tre criticità: percorso di ritorno non ottimale e filtraggio insufficiente sull'ingresso di alimentazione, distanze di isolamento inferiori ai margini di sicurezza in una zona ad alta tensione del PCB e terminazione della calza schermata non adeguata sul cavo di interfaccia.</p>
+    <p>Le correzioni vengono applicate sul prototipo prima della prenotazione del laboratorio, poi verificate con un controllo di pre-compliance mirato. Quando l'apparecchiatura entra infine in laboratorio accreditato, il test avviene in una configurazione stabile, ordinata e ripetibile — evitando giornate extra di debugging e riprogettazioni dell'ultima ora.</p>
+
+    <h2 id="checklist">6. Checklist pre-laboratorio EMC</h2>
+    <div class="checklist-box">
+      <h3>Da completare prima di fissare la camera anecoica</h3>
+      <ul>
+        <li>Verificare continuità dei piani di massa sotto clock, bus veloci e linee di alimentazione switching (nessun taglio sotto tracce critiche).</li>
+        <li>Prevedere piazzole opzionali (DNP) su filtri EMI, resistenze serie e soppressori TVS per facilitare l'eventuale messa a punto in pre-compliance.</li>
+        <li>Controllare terminazione a 360° degli schermi dei cavi esterni e continuità della terra di protezione PE (Classe I).</li>
+        <li>Confermare le distanze di <em>clearance/creepage</em> e l'elenco dei componenti critici per la sicurezza (alimentatore, condensatori X/Y, fusibili, connettori).</li>
+        <li>Redigere il piano di prova EMC con modalità operative <em>worst-case</em>, cablaggi rappresentativi e criteri di accettazione A, B e C.</li>
+        <li>Preparare almeno un esemplare di riserva, cavi extra, alimentatori e firmware di test bloccato con log diagnostico accessibile.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <strong>Nota di trasparenza:</strong> Tech Compliance Italia fornisce consulenza ingegneristica B2B di Design Review e supporto alla preparazione prove su tutto il territorio nazionale. Non è un laboratorio accreditato: le prove formali di conformità vengono eseguite presso laboratori terzi qualificati. Approfondisci il nostro servizio: <a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review preventiva</a>.
+    </div>
+
+    <h2 id="faq">7. Domande frequenti (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Una sessione di pre-compliance sostituisce le prove ufficiali in laboratorio accreditato?</summary>
+        <p>No. La pre-compliance è un'attività diagnostica e preventiva che consente di individuare emissioni anomale e punti deboli di immunità sul prototipo prima di prenotare le prove finali. Le verifiche formali a supporto della conformità normativa restano affidate al laboratorio accreditato o secondo le procedure previste dalla norma di prodotto.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Perché aggiungere una ferrite su un cavo spesso non risolve un fallimento in camera anecoica?</summary>
+        <p>La ferrite attenua i disturbi di modo comune solo su un determinato intervallo di frequenza e non elimina la sorgente del rumore. Se il problema nasce da un piano di massa interrotto, da un loop di commutazione ampio o da una schermatura terminata con un pigtail lungo, il disturbo continua ad accoppiarsi sui cavi o a irradiare direttamente dal PCB.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quando è il momento migliore per effettuare una Design Review EMC?</summary>
+        <p>Il momento ideale è prima del congelamento dei file Gerber e dell'ordine della meccanica definitiva. Intervenire su schematico, stack-up, posizionamento dei filtri e terminazioni di schermo in questa fase riduce tempi e costi rispetto a modifiche post-prototipo.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Che differenza c'è tra i criteri di prestazione A, B e C nelle prove di immunità EMC?</summary>
+        <p>Nel criterio A il dispositivo mantiene il funzionamento normale entro le specifiche durante e dopo il disturbo. Nel criterio B è ammesso un degrado temporaneo durante la prova con ripristino automatico senza intervento dell'operatore. Nel criterio C è consentito un arresto temporaneo o reset purché il funzionamento sia ripristinabile manualmente senza danni.</p>
+      </details>
+    </div>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Arriva in laboratorio con un progetto già verificato</h2>
+            <p>Scarica la checklist PDF di pre-compliance CE &amp; CRA oppure richiedi una Design Review preventiva su schemi, PCB e cablaggi.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/risorse/checklist-precompliance-ce-cra/" class="btn-primary">Scarica la Checklist PDF</a>
+            <a href="/servizi/consulenza-emc-design-review/" class="btn-secondary">Vedi il servizio EMC</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Approfondimenti correlati</div>
+          <h2>Altre guide tecniche</h2>
+        </div>
+        <div class="related-grid">
+          <article class="card">
+            <div class="section-tag">Documentazione CE</div>
+            <h3><a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/">Fascicolo Tecnico Marcatura CE: guida completa</a></h3>
+            <p>I report di prova sono solo una parte del dossier: ecco tutto ciò che deve contenere un Fascicolo Tecnico solido.</p>
+            <a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Cybersecurity</div>
+            <h3><a href="/guide/cyber-resilience-act-red-3-3-guida-pmi/">Cyber Resilience Act e RED 3.3: guida per PMI</a></h3>
+            <p>Per i dispositivi wireless e digitali le prove EMC non bastano più: scopri i requisiti EN 18031 e CRA 2027.</p>
+            <a href="/guide/cyber-resilience-act-red-3-3-guida-pmi/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Macchine</div>
+            <h3><a href="/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/">Regolamento Macchine (UE) 2023/1230: cosa cambia</a></h3>
+            <p>Checklist tecnica per costruttori e integratori in vista del 20 gennaio 2027.</p>
+            <a href="/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
