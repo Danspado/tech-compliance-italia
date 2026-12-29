@@ -19,6 +19,8 @@ Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a 
 - [Fascicolo Tecnico Marcatura CE: guida completa](https://www.techcomplianceitalia.it/guide/fascicolo-tecnico-marcatura-ce-guida-completa/)
 - [Cyber Resilience Act e RED 3.3: guida per PMI](https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/)
 - [Modulo radio certificato CE: devo rifare i test EMC e RED?](https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/)
+- [Prova EMC bocciata in camera anecoica: guida al troubleshooting](https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/)
+- [Norme EN per Marcatura CE: EN 55032, 62368-1, 60204-1, 18031 e ISO 13849-1](https://www.techcomplianceitalia.it/guide/norme-en-marcatura-ce-elettronica-macchine/)
 
 ## Risorse e strumenti gratuiti
 - [Wizard interattivo Verifica Direttive CE e Scadenze 2027](https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/)

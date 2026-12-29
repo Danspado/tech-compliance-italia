@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prova EMC bocciata in camera anecoica: guida al troubleshooting | TCI</title>
+  <meta name="description" content="Hai bocciato emissioni radiate, condotte, ESD, EFT o Surge in laboratorio? Guida pratica al troubleshooting EMC in camera anecoica per team R&amp;D e PMI elettroniche." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Prova EMC bocciata in camera anecoica: guida al troubleshooting | TCI" />
+  <meta property="og:description" content="Hai bocciato emissioni radiate, condotte, ESD, EFT o Surge in laboratorio? Guida pratica al troubleshooting EMC in camera anecoica per team R&amp;D e PMI elettroniche." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prova EMC bocciata in camera anecoica: guida al troubleshooting | TCI" />
+  <meta name="twitter:description" content="Hai bocciato emissioni radiate, condotte, ESD, EFT o Surge in laboratorio? Guida pratica al troubleshooting EMC in camera anecoica per team R&amp;D e PMI elettroniche." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/#article",
+        "headline": "Prova EMC bocciata in camera anecoica: guida pratica al troubleshooting di emissioni radiate ed ESD",
+        "description": "Hai bocciato emissioni radiate, condotte, ESD, EFT o Surge in laboratorio? Guida pratica al troubleshooting EMC in camera anecoica per team R&D e PMI elettroniche.",
+        "inLanguage": "it-IT",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/",
+        "image": "https://www.techcomplianceitalia.it/assets/og-banner.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techcomplianceitalia.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Guide Tecniche", "item": "https://www.techcomplianceitalia.it/guide/" },
+          { "@type": "ListItem", "position": 3, "name": "Troubleshooting prova EMC bocciata", "item": "https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Cosa conviene fare nei primi 15 minuti dopo una prova EMC bocciata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Salvare subito screenshot completi (frequenza esatta del picco, polarizzazione H/V, angolo della tavola rotante, configurazione cavi) e non applicare modifiche alla cieca. L'isolamento sistematico si inizia scollegando un cavo per volta o disattivando singoli sottosistemi dal firmware di test per individuare la sorgente dominante e il meccanismo di accoppiamento."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Perché la maggior parte dei picchi tra 30 e 300 MHz sparisce mettendo una ferrite sul cavo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In quella banda le dimensioni fisiche dei cavi di alimentazione, Ethernet, USB o sensori coincidono con frazioni significative della lunghezza d'onda, trasformandoli in antenne efficaci per correnti di modo comune. La ferrite temporanea conferma la diagnosi, ma in produzione conviene attenuare il disturbo direttamente sul connettore del PCB tramite filtro di modo comune, massa continua o terminazione schermo a 360°."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Si possono aggiungere condensatori Y o varistori in laboratorio per passare emissioni o Surge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solo previa verifica di sicurezza elettrica (LVD / EN IEC 62368-1 / EN 61010-1 / EN 60204-1). Condensatori Y sovradimensionati possono superare i limiti di corrente di dispersione verso terra, mentre varistori o condensatori non adeguati alla categoria di sovratensione riducono clearance e creepage facendo fallire le prove di isolamento dielettrico."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Basta ripetere solo la prova fallita dopo la modifica hardware?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, dipende dall'impatto fisico della modifica. Una variante che risolve le emissioni radiate (es. modifica di filtro, induttanza o massa chassis) può influenzare emissioni condotte, ESD, immunità RF o sicurezza elettrica. Il laboratorio e la relazione tecnica del Fascicolo Tecnico devono giustificare quali misure di regressione ripetere sulla configurazione finale di produzione."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1d5fa81f-17c1-4dcb-86fa-21f79ef0e4de"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#FFFFFF" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00A8D6" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00A8D6" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00A8D6" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/" aria-current="page">Guide Tecniche</a>
+        <a href="/strumenti/verifica-direttive-ce/">Strumenti</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/guide/">Guide Tecniche</a> &rsaquo; <span aria-current="page">Troubleshooting prova EMC bocciata</span>
+      </nav>
+      <div class="section-tag">EMC &amp; Laboratorio &bull; Tempo di lettura: 9 min</div>
+      <h1>Prova EMC bocciata in camera anecoica: guida pratica al troubleshooting di emissioni radiate ed ESD</h1>
+      <p>Quando uno spettro supera il limite in laboratorio accreditato, ogni ora di debug costa centinaia di euro. Ecco un metodo strutturato per isolare rapidamente la causa reale su emissioni radiate, condotte, ESD, EFT/Burst e Surge senza compromettere la sicurezza elettrica o il budget di produzione.</p>
+      <div class="pills">
+        <span class="pill">EMC 2014/30/UE</span>
+        <span class="pill">EN 55032 / EN 55035</span>
+        <span class="pill">EN 61000-4-2</span>
+        <span class="pill">Camera Anecoica</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container article-body">
+
+        <div class="quick-answer">
+          <span class="quick-answer-label">Risposta rapida</span>
+          <p><strong>Per risolvere una prova EMC bocciata non si parte dalla modifica casuale ma dall'isolamento della sorgente.</strong> Registra frequenza, polarizzazione e angolo del picco, verifica il firmware <em>worst-case</em>, isola un cavo per volta e usa sonda <em>near-field</em> o ferriti apribili per distinguere il disturbo irradiato dal PCB da quello di modo comune sui cavi, controllando sempre le distanze di sicurezza LVD.</p>
+        </div>
+
+        <div class="toc-box">
+          <strong>Indice dei contenuti</strong>
+          <ol>
+            <li><a href="#matrice-diagnostica">Matrice diagnostica: dal sintomo alla causa probabile</a></li>
+            <li><a href="#metodo-isolamento">Metodo in 5 step per isolare il guasto senza perdere ore di camera</a></li>
+            <li><a href="#troubleshooting-esd">Troubleshooting rapido ESD, EFT/Burst e Surge</a></li>
+            <li><a href="#errori-da-evitare">4 errori tipici da evitare durante il debug in laboratorio</a></li>
+            <li><a href="#kit-laboratorio">Il kit di troubleshooting da portare in camera anecoica</a></li>
+            <li><a href="#faq">Domande frequenti (FAQ)</a></li>
+          </ol>
+        </div>
+
+        <p>Ricevere un grafico rosso sopra la maschera di limite in camera anecoica è uno dei momenti più delicati nello sviluppo di una scheda elettronica, di un apparecchio IoT o di un quadro industriale. La tentazione più comune è iniziare a incollare ferriti, condensatori volanti e nastro in rame senza una sequenza logica: si rischia così di sprecare l'intera giornata prenotata, ottenere un risultato instabile tra un campione e l'altro oppure introdurre una non conformità di sicurezza elettrica (LVD).</p>
+
+        <p>Un approccio ingegneristico al troubleshooting EMC trasforma ogni singolo fallimento in informazione diagnostica precisa. Il punto di partenza è distinguere tre elementi: <strong>sorgente del disturbo</strong> (clock, switching DC/DC, bus veloci, fronti PWM), <strong>percorso di accoppiamento</strong> (condotto, induttivo, capacitivo o modo comune) e <strong>struttura radiante o porta vulnerabile</strong> (quasi sempre i cavi o le fessure dell'involucro).</p>
+
+        <h2 id="matrice-diagnostica">1. Matrice diagnostica: dal sintomo alla causa probabile</h2>
+        <p>La frequenza e la natura del fallimento restringono immediatamente il campo di indagine. Usa questa tabella per orientare le prime verifiche appena si presenta un superamento dei limiti o una perdita di funzione:</p>
+
+        <div class="table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Sintomo / Prova fallita</th>
+                <th>Cause tipiche più frequenti</th>
+                <th>Verifiche rapide in laboratorio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Emissioni radiate 30–300 MHz</strong><br/>(armoniche a banda stretta o rumore a pettine)</td>
+                <td>Correnti di <strong>modo comune sui cavi</strong> esterni (alimentazione, Ethernet, USB, RS-485, sensori), fronti di commutazione DC/DC, tracce veloci su split del piano di massa.</td>
+                <td>Applicare ferriti apribili un cavo per volta vicino al connettore; ruotare la polarizzazione antenna (H/V); confrontare con/senza carico PWM o display attivo.</td>
+              </tr>
+              <tr>
+                <td><strong>Emissioni radiate 300 MHz–1 GHz</strong><br/>(e oltre per prodotti radio)</td>
+                <td>Clock e bus ad alta velocità (SDRAM, RMII/RGMII, LVDS, HDMI, SPI veloce), risonanze di fessure dello chassis metallico, <em>pigtail</em> lunghi sugli schermi, spurie di moduli radio host.</td>
+                <td>Scansione ravvicinata con sonda <em>near-field</em> a spira (H) e stilo (E) sopra microcontrollore, quarzi e bordi del contenitore; prova schermatura provvisoria delle aperture.</td>
+              </tr>
+              <tr>
+                <td><strong>Emissioni condotte 150 kHz–30 MHz</strong><br/>(su linea AC/DC tramite LISN)</td>
+                <td>Mancanza o saturazione della <strong>induttanza di modo comune</strong>, loop di ingresso del convertitore buck/boost troppo esteso, accoppiamento capacitivo del nodo switching verso terra o dissipatore.</td>
+                <td>Separare mentalmente componente differenziale (X-cap, induttanza serie) e modo comune (choke CM, Y-cap ammessi solo entro limiti Safety); controllare l'alimentatore esterno sostituendolo con un modello noto conforme.</td>
+              </tr>
+              <tr>
+                <td><strong>ESD — EN 61000-4-2</strong><br/>(contatto &plusmn;4 kV / aria &plusmn;8 kV o livelli superiori)</td>
+                <td>Percorso di scarica ad alta impedenza che attraversa zone sensibili (linee RESET, quarzi, bus I2C/SPI), assenza di TVS vicino ai connettori o ai tasti, giunzioni plastiche non sigillate.</td>
+                <td>Annotare il punto esatto della scarica (viti, display, cornice, connettore, piano HCP/VCP) e se si tratta di reset firmware, blocco definitivo (criterio C) o recupero automatico (criterio B).</td>
+              </tr>
+              <tr>
+                <td><strong>EFT/Burst — EN 61000-4-4</strong><br/>(transitori veloci ripetitivi)</td>
+                <td>Mancato filtraggio su ingressi AC/DC o linee segnale lunghe &gt;3 m, accoppiamento diretto sulla massa logica, assenza di watchdog hardware o debounce software insufficiente sugli ingressi digitali.</td>
+                <td>Distinguere l'ingresso del disturbo (porta alimentazione vs pinza capacitiva su cavi I/O); controllare se il guasto è un disturbo logico temporaneo o il riavvio del regolatore.</td>
+              </tr>
+              <tr>
+                <td><strong>Surge — EN 61000-4-5</strong><br/>(impulsi ad alta energia linea-linea / linea-terra)</td>
+                <td>Protezioni TVS/MOV/GDT sottodimensionate o posizionate troppo lontano dal connettore, piste troppo sottili incapaci di sostenere la corrente di impulso, assenza di coordinamento con fusibile o PTC.</td>
+                <td>Verificare sempre l'integrità dei componenti dopo ogni impulso; isolare se il cedimento avviene in modo differenziale (L-N) o verso terra protettiva (L/N-PE).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="metodo-isolamento">2. Metodo in 5 step per isolare il guasto senza perdere ore di camera</h2>
+        <p>Che tu stia lavorando in una sessione di pre-compliance oppure nel troubleshooting post-bocciatura, applica questa sequenza prima di ordinare una nuova revisione PCB:</p>
+        <ol class="steps-list">
+          <li>
+            <strong>Fotografa e documenta lo stato di partenza (baseline)</strong>
+            Registra il grafico completo, il margine in dB rispetto al limite, la frequenza esatta del picco principale, la polarizzazione (orizzontale/verticale), l'angolo della tavola rotante e la disposizione esatta di ogni cavo e alimentatore. Una foto dall'alto del banco ti evita di perdere la ripetibilità nella misura successiva.
+          </li>
+          <li>
+            <strong>Identifica la sorgente modulando le funzioni del prodotto</strong>
+            Usa il <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/">firmware di test</a> per spegnere in sequenza singoli blocchi (display, backlight, bus seriali, driver motori, Wi-Fi/BLE) oppure controlla il passo di frequenza tra picchi adiacenti: un pettine ogni 25 MHz porta subito al clock Ethernet RMII/MII, ogni 80–120 kHz o 500 kHz a uno stadio DC/DC switching.
+          </li>
+          <li>
+            <strong>Isola i cavi uno alla volta (regola dell'antenna dominante)</strong>
+            Per le emissioni tra 30 e 300 MHz, il cavo che mostra il calo più netto (&ge; 6–10 dB) con una ferrite apribile posizionata a ridosso dell'uscita è quasi sempre il radiatore dominante. Attenzione: togliendo tutte le ferriti provvisorie in una volta perdi l'informazione; rimuovile una per volta partendo dall'effetto maggiore.
+          </li>
+          <li>
+            <strong>Riduci l'incertezza con misure near-field sul PCB</strong>
+            Con una sonda di campo magnetico (spira) passata a pochi millimetri dalle tracce e dal connettore puoi mappare i loop caldi dei regolatori, le linee di clock e i punti di discontinuità del piano di massa anche fuori dalla camera, direttamente sul banco R&amp;D con un analizzatore di spettro base.
+          </li>
+          <li>
+            <strong>Convalida la correzione reale e pianifica il re-test di regressione</strong>
+            Una ferrite agganciata sul cavo esterno o del nastro in rame sul telaio sono strumenti di <em>diagnosi</em> o soluzioni temporanee d'emergenza: se possibile traduci sempre il fix nella revisione definitiva della scheda (resistenze serie sulle linee clock/SPI, filter common-mode, via stitching, schermatura a 360°), mantenendo un margine obiettivo di almeno <strong>4–6 dB</strong> per coprire la variabilità di produzione.
+          </li>
+        </ol>
+
+        <h2 id="troubleshooting-esd">3. Troubleshooting rapido ESD, EFT/Burst e Surge</h2>
+        <p>Sulle prove di immunità il problema raramente è "un componente difettoso": spesso è una combinazione tra percorso di ritorno ad alta impedenza e gestione firmware poco robusta.</p>
+        <ul>
+          <li><strong>ESD che provoca reset o blocco display:</strong> verifica se lo schermo LCD o il connettore USB scaricano verso la massa logica passando vicino al pin RESET o all'oscillatore. Aggiungi diodi TVS a bassissima capacità (per linee veloci USB/Ethernet) posizionati immediatamente accanto al connettore e rinforza il percorso verso lo chassis con tracce corte e larghe.</li>
+          <li><strong>Errori falsi su bus seriali (I2C/SPI/UART) durante EFT/Burst:</strong> introduci resistenze serie smorzanti (22–100 &Omega;), condensatori di filtro RC adeguati alla banda dati e routine firmware capaci di rilevare timeout, verificare checksum/CRC e ri-inizializzare periferiche e bus senza attendere un ciclo di alimentazione manuale.</li>
+          <li><strong>Guasto fisico su Surge:</strong> controlla la tensione di clamping reale rispetto alla tensione massima dei componenti a valle, rispetta la larghezza minima delle piste verso terra e separa la massa "sporca" di scarica dal piano sensibile del microcontrollore. Nei prodotti con <a href="/guide/modulo-radio-certificato-ce-test-emc-red/">modulo radio integrato</a>, verifica che un transitorio non alteri la calibrazione o mandi in protezione permanente lo stadio di alimentazione RF.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Attenzione al compromesso EMC vs Safety:</strong> non inserire condensatori Y di capacità arbitraria, non cortocircuitare isolamenti galvanici per abbassare emissioni e non avvicinare schermi metallici a nodi di rete 230 V AC senza verificare <em>clearance</em>, <em>creepage</em> e correnti di dispersione secondo la norma di sicurezza applicabile (EN IEC 62368-1, EN 61010-1 o EN 60204-1). Ogni modifica deve restare documentata nel Fascicolo Tecnico.
+        </div>
+
+        <h2 id="errori-da-evitare">4. 4 errori tipici da evitare durante il debug in laboratorio</h2>
+        <ol class="steps-list">
+          <li>
+            <strong>Inseguire il picco sbagliato con un margine zero</strong>
+            Ridurre un picco di 2 dB fino a portarlo "a pelo" del limite garantisce quasi sempre una non conformità al controllo qualità o sul lotto di serie successivo per tolleranza dei componenti o diverso fornitore di alimentatore.
+          </li>
+          <li>
+            <strong>Cambiare più cose in contemporanea</strong>
+            Applicare nello stesso momento una ferrite, un condensatore e una nuova resistenza serie impedisce di capire cosa abbia davvero risolto il problema, gonfiando inutilmente la distinta base (BOM).
+          </li>
+          <li>
+            <strong>Usare ferriti o cavi non presenti nella fornitura finale</strong>
+            Qualsiasi componente aggiunto per superare il test deve essere riportato nella BOM, negli schemi del <a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/">Fascicolo Tecnico CE</a> e nella specifica di montaggio in produzione; altrimenti la Dichiarazione di Conformità UE non copre il prodotto venduto.
+          </li>
+          <li>
+            <strong>Ignorare il re-test dopo la modifica</strong>
+            Un intervento che risolve le emissioni radiate sul cavo Ethernet può peggiorare le emissioni condotte, alterare la temperatura interna o modificare la risposta ESD. Concorda sempre con il laboratorio quali verifiche ripetere per convalidare la configurazione definitiva.
+          </li>
+        </ol>
+
+        <h2 id="kit-laboratorio">5. Il kit di troubleshooting da portare in camera anecoica</h2>
+        <div class="checklist-box">
+          <h3>Dotazione essenziale per risparmiare almeno una giornata di prova</h3>
+          <ul>
+            <li>Assortimento di <strong>ferriti apribili (snap-on)</strong> in materiali diversi (copertura bande 30–300 MHz e 300 MHz–1 GHz) di diametri compatibili con i tuoi cavi.</li>
+            <li>Rotolo di <strong>nastro adesivo in rame con colla conduttiva</strong>, guarnizioni conduttive e trecciole piatte per verificare schermature e collegamenti a massa temporanei.</li>
+            <li>Kit SMD (0402/0603/0805) con <strong>resistenze assortite</strong> (10–220 &Omega; per smorzare clock e gate), <strong>condensatori ceramici</strong> (10 pF – 100 nF), perline in ferrite e diodi TVS.</li>
+            <li><strong>Cavi e alimentatore di riserva</strong> (incluse lunghezze rappresentative dell'installazione reale e, se applicabile, una seconda unità completa <em>DUT</em> per confronti A/B).</li>
+            <li><strong>Programmatore portatile e firmware dedicato</strong> per attivare/disattivare singole periferiche e impostare la modalità operativa <em>worst-case</em> ripetibile.</li>
+            <li><strong>Saldatore, stagno, bisturi, multimetro</strong> e guanti ESD per interventi puliti senza danneggiare il prototipo durante il debug.</li>
+          </ul>
+        </div>
+
+        <p>Vuoi prevenire il problema prima della prossima sessione in laboratorio? Consulta la pagina dedicata alla <a href="/servizi/consulenza-emc-design-review/"><strong>Consulenza EMC e Design Review</strong></a> oppure scarica la <a href="/risorse/checklist-precompliance-ce-cra/"><strong>Checklist Pre-Compliance CE &amp; CRA (PDF gratuito)</strong></a>. Per capire quali direttive e norme si applicano al tuo prodotto puoi usare anche il nostro <a href="/strumenti/verifica-direttive-ce/"><strong>Wizard Direttive CE</strong></a> e l'indice <a href="/guide/norme-en-marcatura-ce-elettronica-macchine/"><strong>Norme EN per la Marcatura CE</strong></a>.</p>
+
+        <h2 id="faq">6. Domande frequenti (FAQ)</h2>
+        <div class="faq-list" style="margin:20px 0 36px;">
+          <details class="faq-item">
+            <summary>Cosa conviene fare nei primi 15 minuti dopo una prova EMC bocciata?</summary>
+            <p>Salvare subito screenshot completi (frequenza esatta del picco, polarizzazione H/V, angolo della tavola rotante, configurazione cavi) e non applicare modifiche alla cieca. L'isolamento sistematico si inizia scollegando un cavo per volta o disattivando singoli sottosistemi dal firmware di test per individuare la sorgente dominante e il meccanismo di accoppiamento.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Perché la maggior parte dei picchi tra 30 e 300 MHz sparisce mettendo una ferrite sul cavo?</summary>
+            <p>In quella banda le dimensioni fisiche dei cavi di alimentazione, Ethernet, USB o sensori coincidono con frazioni significative della lunghezza d'onda, trasformandoli in antenne efficaci per correnti di modo comune. La ferrite temporanea conferma la diagnosi, ma in produzione conviene attenuare il disturbo direttamente sul connettore del PCB tramite filtro di modo comune, massa continua o terminazione schermo a 360°.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Si possono aggiungere condensatori Y o varistori in laboratorio per passare emissioni o Surge?</summary>
+            <p>Solo previa verifica di sicurezza elettrica (LVD / EN IEC 62368-1 / EN 61010-1 / EN 60204-1). Condensatori Y sovradimensionati possono superare i limiti di corrente di dispersione verso terra, mentre varistori o condensatori non adeguati alla categoria di sovratensione riducono clearance e creepage facendo fallire le prove di isolamento dielettrico.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Basta ripetere solo la prova fallita dopo la modifica hardware?</summary>
+            <p>No, dipende dall'impatto fisico della modifica. Una variante che risolve le emissioni radiate (es. modifica di filtro, induttanza o massa chassis) può influenzare emissioni condotte, ESD, immunità RF o sicurezza elettrica. Il laboratorio e la relazione tecnica del Fascicolo Tecnico devono giustificare quali misure di regressione ripetere sulla configurazione finale di produzione.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Hai una non conformità EMC o devi preparare la camera anecoica?</h2>
+            <p>Affianchiamo uffici R&amp;D e PMI manifatturiere italiane nella diagnosi di schemi, PCB e cablaggi per ridurre i re-test. Consulenza tecnica indipendente (non laboratorio accreditato).</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/servizi/consulenza-emc-design-review/" class="btn-primary">Design Review EMC</a>
+            <a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it" class="btn-secondary">info@techcomplianceitalia.it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Approfondimenti correlati</div>
+          <h2>Guide e risorse consigliate</h2>
+        </div>
+        <div class="related-grid">
+          <article class="card">
+            <div class="section-tag">EMC &amp; PCB</div>
+            <h3><a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/">Errori EMC su PCB e camera anecoica</a></h3>
+            <p>Prevenzione in fase di layout: piani di riferimento, conversione switching, filtri e setup di prova.</p>
+            <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Direttiva RED</div>
+            <h3><a href="/guide/modulo-radio-certificato-ce-test-emc-red/">Modulo radio certificato CE</a></h3>
+            <p>Quali test EMC e RED restano obbligatori integrando Wi-Fi, BLE, ESP32, LoRa o LTE.</p>
+            <a href="/guide/modulo-radio-certificato-ce-test-emc-red/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Normative</div>
+            <h3><a href="/guide/norme-en-marcatura-ce-elettronica-macchine/">Norme EN per Marcatura CE</a></h3>
+            <p>Schede pratiche su EN 55032/55035, EN 61000-4-2, EN IEC 62368-1, EN 60204-1, EN 18031 e ISO 13849-1.</p>
+            <a href="/guide/norme-en-marcatura-ce-elettronica-macchine/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/strumenti/verifica-direttive-ce/">Wizard Direttive CE</a></li>
+          <li><a href="/strumenti/generatore-dichiarazione-conformita-ue/">Generatore DoC UE</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a data-umami-event="click-phone" href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a data-umami-event="click-linkedin" href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
