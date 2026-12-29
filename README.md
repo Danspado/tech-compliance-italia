@@ -24,6 +24,7 @@ Consulenza ingegneristica B2B su tutto il territorio nazionale per PMI manifattu
 
 ### Strumenti, risorse e policy
 - [Wizard Verifica Direttive CE e Scadenze 2027](https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/)
+- [Generatore bozza Dichiarazione di Conformità UE](https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/)
 - [Checklist Pre-Compliance CE, Macchine e CRA (PDF)](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra/)
 - [Repository open-source Checklist CE/EMC/Safety/CRA](https://github.com/Danspado/ce-compliance-checklists-it)
 - [Informativa Privacy](https://www.techcomplianceitalia.it/privacy/)

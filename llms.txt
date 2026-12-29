@@ -22,6 +22,7 @@ Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a 
 
 ## Risorse e strumenti gratuiti
 - [Wizard interattivo Verifica Direttive CE e Scadenze 2027](https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/)
+- [Generatore gratuito bozza Dichiarazione di Conformità UE](https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/)
 - [Checklist tecniche open-source su GitHub](https://github.com/Danspado/ce-compliance-checklists-it)
 - [Landing Checklist Pre-Compliance CE, Macchine e CRA](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra/)
 - [Download diretto Checklist Pre-Compliance PDF](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra.pdf)

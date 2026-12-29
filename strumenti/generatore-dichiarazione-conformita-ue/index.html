@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generatore Dichiarazione di Conformità UE (CE, RED, Macchine) | TCI</title>
+  <meta name="description" content="Strumento gratuito per generare una bozza strutturata di Dichiarazione di Conformità UE (EMC, LVD, RED, RoHS, Regolamento Macchine 2023/1230 e CRA) in italiano o inglese." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Generatore Dichiarazione di Conformità UE (CE, RED, Macchine) | TCI" />
+  <meta property="og:description" content="Strumento gratuito per generare una bozza strutturata di Dichiarazione di Conformità UE (EMC, LVD, RED, RoHS, Regolamento Macchine 2023/1230 e CRA) in italiano o inglese." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Generatore Dichiarazione di Conformità UE (CE, RED, Macchine) | TCI" />
+  <meta name="twitter:description" content="Strumento gratuito per generare una bozza strutturata di Dichiarazione di Conformità UE (EMC, LVD, RED, RoHS, Regolamento Macchine 2023/1230 e CRA) in italiano o inglese." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/#app",
+        "name": "Generatore Bozza Dichiarazione di Conformità UE",
+        "url": "https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/",
+        "description": "Strumento gratuito client-side per creare una bozza ordinata di Dichiarazione di Conformità UE o Dichiarazione di Incorporazione UE (quasi-macchine) in italiano, inglese o bilingue.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "it-IT",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it/",
+          "email": "info@techcomplianceitalia.it",
+          "telephone": "+39 392 890 6731"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techcomplianceitalia.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Strumenti", "item": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/" },
+          { "@type": "ListItem", "position": 3, "name": "Generatore Dichiarazione di Conformità UE", "item": "https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/strumenti/generatore-dichiarazione-conformita-ue/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Chi può firmare legalmente la Dichiarazione di Conformità UE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Dichiarazione di Conformità UE deve essere firmata dal legale rappresentante del fabbricante (o del mandatario UE autorizzato con delega scritta) oppure da un soggetto formalmente delegato a impegnare giuridicamente l'azienda."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "In quale lingua va redatta la Dichiarazione di Conformità UE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Deve essere tradotta nella lingua o nelle lingue ufficiali richieste dallo Stato membro in cui il prodotto viene immesso o messo a disposizione sul mercato (ad esempio italiano per il mercato italiano). Un formato bilingue italiano/inglese è molto utile per i clienti europei."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Per quanti anni va conservata la Dichiarazione di Conformità UE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Per la maggior parte delle direttive e dei regolamenti europei (EMC, LVD, RED, RoHS, Regolamento Macchine 2023/1230 e CRA), la Dichiarazione di Conformità UE e il relativo Fascicolo Tecnico devono essere conservati per almeno 10 anni dall'immissione sul mercato dell'ultimo esemplare."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cosa cambia nella Dichiarazione di Conformità UE dal 20 gennaio 2027 per il settore macchine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dal 20 gennaio 2027 occorre sostituire il riferimento alla Direttiva 2006/42/CE con il Regolamento (UE) 2023/1230 (Allegato V), aggiornando anche i riferimenti ai nuovi requisiti di sicurezza, valutazione dei rischi e istruzioni/DoC digitali."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1d5fa81f-17c1-4dcb-86fa-21f79ef0e4de"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#ffffff" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00d4ff" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#ffffff" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00d4ff" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#ffffff" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00d4ff" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/">Guide Tecniche</a>
+        <a href="/strumenti/verifica-direttive-ce/" aria-current="page">Strumenti</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/strumenti/verifica-direttive-ce/">Strumenti</a> &rsaquo; <span aria-current="page">Generatore Dichiarazione di Conformità UE</span>
+      </nav>
+      <div class="section-tag">Modello interattivo gratuito &bull; Calcolo locale nel browser</div>
+      <h1>Generatore di bozza Dichiarazione di Conformità UE</h1>
+      <p>Crea subito una bozza formale in italiano, inglese o bilingue per elettronica, IoT, apparati radio RED, macchine (2006/42/CE e nuovo Regolamento UE 2023/1230), quasi-macchine e Cyber Resilience Act, con controlli automatici di coerenza.</p>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="quick-answer doc-hide-print" style="max-width:920px;margin:0 auto 28px;">
+          <span class="quick-answer-label">Privacy e utilizzo</span>
+          <p>Tutti i dati inseriti restano esclusivamente nel tuo browser (nessun invio a server esterni, nessun salvataggio). Non sei sicuro di quali direttive selezionare? Parti prima dal <a href="/strumenti/verifica-direttive-ce/" style="color:#0099cc;font-weight:700;text-decoration:underline;">Wizard Verifica Direttive CE</a>.</p>
+        </div>
+
+        <form id="doc-generator-form" class="wizard-card" novalidate>
+          <div class="wizard-step">
+            <span class="wizard-step-title"><span class="wizard-step-num">1</span>Tipo di documento e lingua</span>
+            <div class="doc-grid">
+              <div class="doc-form-group">
+                <label for="doc-type">Tipologia dichiarazione</label>
+                <select id="doc-type">
+                  <option value="doc">Dichiarazione di Conformità UE (prodotto finito / macchina)</option>
+                  <option value="doi">Dichiarazione di Incorporazione UE (quasi-macchina)</option>
+                </select>
+              </div>
+              <div class="doc-form-group">
+                <label for="doc-lang">Lingua del testo generato</label>
+                <select id="doc-lang">
+                  <option value="it">Italiano</option>
+                  <option value="en">Inglese (EU Declaration of Conformity)</option>
+                  <option value="bilingual">Bilingue (Italiano + Inglese)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <span class="wizard-step-title"><span class="wizard-step-num">2</span>Identificazione del prodotto</span>
+            <div class="doc-grid-3">
+              <div class="doc-form-group">
+                <label for="prod-name">Denominazione / Tipologia</label>
+                <input id="prod-name" type="text" placeholder="es. Gateway industriale IoT" />
+              </div>
+              <div class="doc-form-group">
+                <label for="prod-model">Modello / Codice articolo</label>
+                <input id="prod-model" type="text" placeholder="es. GW-400 / Art. 1024" />
+              </div>
+              <div class="doc-form-group">
+                <label for="prod-serial">Lotto / Matricola / Rev. HW-FW</label>
+                <input id="prod-serial" type="text" placeholder="es. SN 2026-0001 / HW v2.1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <span class="wizard-step-title"><span class="wizard-step-num">3</span>Dati del fabbricante (e mandatario UE opzionale)</span>
+            <div class="doc-grid">
+              <div class="doc-form-group">
+                <label for="mfr-name">Ragione sociale fabbricante</label>
+                <input id="mfr-name" type="text" placeholder="es. Azienda Esempio S.r.l." />
+              </div>
+              <div class="doc-form-group">
+                <label for="mfr-addr">Indirizzo sede legale completo</label>
+                <input id="mfr-addr" type="text" placeholder="es. Via Esempio 10, 20100 Milano (MI), Italia" />
+              </div>
+              <div class="doc-form-group full">
+                <label for="mfr-rep">Mandatario autorizzato nell'UE (opzionale — lasciare vuoto se non presente)</label>
+                <input id="mfr-rep" type="text" placeholder="es. Nome e indirizzo del mandatario UE, se il fabbricante è extra-UE" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <span class="wizard-step-title"><span class="wizard-step-num">4</span>Direttive e Regolamenti UE applicabili</span>
+            <div class="doc-checkbox-grid">
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="EMC" checked /><span><strong>EMC 2014/30/UE</strong><br/>Compatibilità Elettromagnetica</span></label>
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="LVD" checked /><span><strong>LVD 2014/35/UE</strong><br/>Bassa Tensione (50–1000 V AC / 75–1500 V DC)</span></label>
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="RED" /><span><strong>RED 2014/53/UE</strong><br/>Apparecchiature Radio (assorbe EMC/LVD)</span></label>
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="ROHS" checked /><span><strong>RoHS 2011/65/UE</strong><br/>Restrizione sostanze pericolose (AEE)</span></label>
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="MD2006" /><span><strong>Direttiva Macchine 2006/42/CE</strong><br/>Applicabile fino al 19 gennaio 2027</span></label>
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="MR2023" /><span><strong>Reg. Macchine (UE) 2023/1230</strong><br/>Piena applicazione dal 20 gennaio 2027</span></label>
+              <label class="doc-check-item"><input type="checkbox" name="dir" value="CRA" /><span><strong>Cyber Resilience Act (UE) 2024/2847</strong><br/>Prodotti con elementi digitali (dic 2027)</span></label>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <span class="wizard-step-title"><span class="wizard-step-num">5</span>Norme armonizzate e specifiche tecniche applicate</span>
+            <p style="font-size:0.86rem;color:var(--slate);margin-bottom:8px;">Clicca una norma per aggiungerla rapidamente all'elenco (verifica sempre l'edizione vigente sulla GUUE):</p>
+            <div class="norm-chips" id="norm-chips">
+              <button type="button" class="norm-chip" data-norm="EN 55032:2015+A11:2020">+ EN 55032</button>
+              <button type="button" class="norm-chip" data-norm="EN 55035:2017+A11:2020">+ EN 55035</button>
+              <button type="button" class="norm-chip" data-norm="EN IEC 61000-6-2:2019">+ EN IEC 61000-6-2</button>
+              <button type="button" class="norm-chip" data-norm="EN IEC 61000-6-4:2019">+ EN IEC 61000-6-4</button>
+              <button type="button" class="norm-chip" data-norm="EN IEC 62368-1:2020+A11:2020">+ EN IEC 62368-1</button>
+              <button type="button" class="norm-chip" data-norm="EN 61010-1:2010+A1:2019">+ EN 61010-1</button>
+              <button type="button" class="norm-chip" data-norm="EN 301 489-1 V2.2.3 / -17 V3.2.4">+ EN 301 489-1/-17</button>
+              <button type="button" class="norm-chip" data-norm="EN 300 328 V2.2.2">+ EN 300 328</button>
+              <button type="button" class="norm-chip" data-norm="EN 18031-1 / -2">+ EN 18031</button>
+              <button type="button" class="norm-chip" data-norm="EN IEC 63000:2018">+ EN IEC 63000</button>
+              <button type="button" class="norm-chip" data-norm="EN ISO 12100:2010">+ EN ISO 12100</button>
+              <button type="button" class="norm-chip" data-norm="EN 60204-1:2018">+ EN 60204-1</button>
+              <button type="button" class="norm-chip" data-norm="EN ISO 13849-1:2023">+ EN ISO 13849-1</button>
+            </div>
+            <div class="doc-form-group">
+              <label for="doc-norms">Elenco norme (una per riga)</label>
+              <textarea id="doc-norms" rows="4" placeholder="EN 55032:2015+A11:2020&#10;EN 55035:2017+A11:2020&#10;EN IEC 63000:2018"></textarea>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <span class="wizard-step-title"><span class="wizard-step-num">6</span>Fascicolo Tecnico, Organismo Notificato (se previsto) e firma</span>
+            <div class="doc-grid">
+              <div class="doc-form-group full">
+                <label for="tf-person">Persona autorizzata a costituire il Fascicolo Tecnico (rilevante per Macchine/Quasi-macchine)</label>
+                <input id="tf-person" type="text" placeholder="es. Nome Cognome — Via Esempio 10, 20100 Milano (MI), Italia" />
+              </div>
+              <div class="doc-form-group">
+                <label for="nb-info">Organismo Notificato (opzionale — nome e numero 4 cifre)</label>
+                <input id="nb-info" type="text" placeholder="es. Organismo Esempio (NB 0000)" />
+              </div>
+              <div class="doc-form-group">
+                <label for="nb-cert">N° Certificato esame UE del tipo (opzionale)</label>
+                <input id="nb-cert" type="text" placeholder="es. EU-TYPE-2026-001" />
+              </div>
+              <div class="doc-form-group">
+                <label for="sign-place">Luogo di emissione</label>
+                <input id="sign-place" type="text" placeholder="es. Milano" />
+              </div>
+              <div class="doc-form-group">
+                <label for="sign-date">Data di emissione</label>
+                <input id="sign-date" type="date" />
+              </div>
+              <div class="doc-form-group">
+                <label for="sign-name">Nome e cognome del firmatario</label>
+                <input id="sign-name" type="text" placeholder="es. Mario Rossi" />
+              </div>
+              <div class="doc-form-group">
+                <label for="sign-role">Ruolo / Funzione</label>
+                <input id="sign-role" type="text" placeholder="es. Amministratore Delegato / Legale Rappresentante" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="submit" class="btn-primary" data-umami-event="doc-gen-generate">Genera bozza Dichiarazione UE</button>
+            <button type="reset" class="btn-outline">Svuota campi</button>
+          </div>
+        </form>
+
+        <section id="doc-results" class="wizard-results" aria-live="polite" hidden>
+          <h2 class="doc-hide-print">Bozza generata e verifiche di coerenza</h2>
+          <div id="doc-warnings" class="doc-warnings"></div>
+          <div id="doc-preview" class="doc-preview"></div>
+          <div class="callout" style="margin:0 0 18px;">
+            <strong>Avvertenza importante:</strong> questa bozza è un ausilio di lavoro e <strong>non sostituisce la revisione finale</strong> del Fascicolo Tecnico, delle norme armonizzate vigenti e della responsabilità giuridica del fabbricante. Tech Compliance Italia è uno studio di consulenza ingegneristica B2B (non è un laboratorio accreditato né un Organismo Notificato).
+          </div>
+          <div class="wizard-actions">
+            <button type="button" id="doc-copy-btn" class="btn-dark" data-umami-event="doc-gen-copy">Copia testo</button>
+            <button type="button" id="doc-download-btn" class="btn-outline" data-umami-event="doc-gen-download">Scarica file .txt</button>
+            <button type="button" id="doc-print-btn" class="btn-outline" data-umami-event="doc-gen-print">Stampa / Salva PDF</button>
+            <a href="mailto:info@techcomplianceitalia.it?subject=Revisione%20Dichiarazione%20UE%20e%20Fascicolo%20Tecnico" class="btn-primary" data-umami-event="click-email">Richiedi revisione tecnica</a>
+            <span id="doc-copy-feedback" class="wizard-copy-feedback" role="status"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="faq-doc" class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Domande frequenti</div>
+          <h2>Regole pratiche per compilare e firmare la Dichiarazione UE</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Chi può firmare legalmente la Dichiarazione di Conformità UE?</summary>
+            <p>La Dichiarazione di Conformità UE deve essere firmata dal legale rappresentante del fabbricante (o del mandatario UE autorizzato con delega scritta) oppure da un soggetto formalmente delegato a impegnare giuridicamente l'azienda.</p>
+          </details>
+          <details class="faq-item">
+            <summary>In quale lingua va redatta la Dichiarazione di Conformità UE?</summary>
+            <p>Deve essere tradotta nella lingua o nelle lingue ufficiali richieste dallo Stato membro in cui il prodotto viene immesso o messo a disposizione sul mercato (ad esempio italiano per il mercato italiano). Un formato bilingue italiano/inglese è molto utile per i clienti europei.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Per quanti anni va conservata la Dichiarazione di Conformità UE?</summary>
+            <p>Per la maggior parte delle direttive e dei regolamenti europei (EMC, LVD, RED, RoHS, Regolamento Macchine 2023/1230 e CRA), la Dichiarazione di Conformità UE e il relativo Fascicolo Tecnico devono essere conservati per almeno 10 anni dall'immissione sul mercato dell'ultimo esemplare.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Cosa cambia nella Dichiarazione di Conformità UE dal 20 gennaio 2027 per il settore macchine?</summary>
+            <p>Dal 20 gennaio 2027 occorre sostituire il riferimento alla Direttiva 2006/42/CE con il Regolamento (UE) 2023/1230 (Allegato V), aggiornando anche i riferimenti ai nuovi requisiti di sicurezza, valutazione dei rischi e istruzioni/DoC digitali.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-hide-print">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Vuoi far verificare la tua Dichiarazione UE e il Fascicolo Tecnico?</h2>
+            <p>Affianchiamo PMI, uffici R&amp;D e costruttori su tutta Italia per chiudere senza errori analisi dei rischi, prove, etichetta CE e documentazione di conformità.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/servizi/fascicolo-tecnico-analisi-rischi/" class="btn-primary">Vedi servizio Fascicolo Tecnico</a>
+            <a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it" class="btn-secondary">info@techcomplianceitalia.it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/strumenti/verifica-direttive-ce/">Wizard Direttive CE</a></li>
+          <li><a href="/strumenti/generatore-dichiarazione-conformita-ue/">Generatore Dichiarazione UE</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a data-umami-event="click-phone" href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a data-umami-event="click-linkedin" href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const form = document.getElementById('doc-generator-form');
+    const resultsBox = document.getElementById('doc-results');
+    const warningsBox = document.getElementById('doc-warnings');
+    const previewBox = document.getElementById('doc-preview');
+    const copyBtn = document.getElementById('doc-copy-btn');
+    const dlBtn = document.getElementById('doc-download-btn');
+    const printBtn = document.getElementById('doc-print-btn');
+    const copyFeedback = document.getElementById('doc-copy-feedback');
+    const normsArea = document.getElementById('doc-norms');
+    const dateInput = document.getElementById('sign-date');
+
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
+    const DIR_LABELS = {
+      EMC: {
+        it: 'Direttiva 2014/30/UE (Compatibilità Elettromagnetica - EMC)',
+        en: 'Directive 2014/30/EU (Electromagnetic Compatibility - EMC)'
+      },
+      LVD: {
+        it: 'Direttiva 2014/35/UE (Bassa Tensione - LVD)',
+        en: 'Directive 2014/35/EU (Low Voltage Directive - LVD)'
+      },
+      RED: {
+        it: 'Direttiva 2014/53/UE (Apparecchiature Radio - RED)',
+        en: 'Directive 2014/53/EU (Radio Equipment Directive - RED)'
+      },
+      ROHS: {
+        it: 'Direttiva 2011/65/UE e s.m.i. (RoHS)',
+        en: 'Directive 2011/65/EU as amended (RoHS)'
+      },
+      MD2006: {
+        it: 'Direttiva 2006/42/CE (Macchine — applicabile fino al 19 gennaio 2027)',
+        en: 'Directive 2006/42/EC (Machinery — applicable until 19 January 2027)'
+      },
+      MR2023: {
+        it: 'Regolamento (UE) 2023/1230 (Macchine — piena applicazione dal 20 gennaio 2027)',
+        en: 'Regulation (EU) 2023/1230 (Machinery — full application from 20 January 2027)'
+      },
+      CRA: {
+        it: 'Regolamento (UE) 2024/2847 (Cyber Resilience Act - CRA)',
+        en: 'Regulation (EU) 2024/2847 (Cyber Resilience Act - CRA)'
+      }
+    };
+
+    document.getElementById('norm-chips').addEventListener('click', function (e) {
+      const btn = e.target.closest('.norm-chip');
+      if (!btn) return;
+      const val = btn.getAttribute('data-norm');
+      const lines = normsArea.value.split('\n').map(s => s.trim()).filter(Boolean);
+      if (!lines.includes(val)) {
+        lines.push(val);
+        normsArea.value = lines.join('\n');
+      }
+    });
+
+    function v(id, fallback) {
+      const el = document.getElementById(id);
+      const val = el ? el.value.trim() : '';
+      return val || fallback;
+    }
+
+    function buildBlock(lang, data) {
+      const isIt = lang === 'it';
+      const isDoi = data.docType === 'doi';
+      const title = isDoi
+        ? (isIt ? 'DICHIARAZIONE DI INCORPORAZIONE UE (QUASI-MACCHINA)' : 'EU DECLARATION OF INCORPORATION (PARTLY COMPLETED MACHINERY)')
+        : (isIt ? 'DICHIARAZIONE DI CONFORMITÀ UE' : 'EU DECLARATION OF CONFORMITY');
+
+      const lines = [];
+      lines.push(title);
+      lines.push('==================================================');
+      lines.push('');
+      lines.push((isIt ? '1. Prodotto / Modello: ' : '1. Product / Model: ') + data.prodName + ' — ' + data.prodModel);
+      lines.push((isIt ? '   Lotto / Matricola / Revisione: ' : '   Batch / Serial / Revision: ') + data.prodSerial);
+      lines.push('');
+      lines.push((isIt ? '2. Fabbricante: ' : '2. Manufacturer: ') + data.mfrName);
+      lines.push((isIt ? '   Indirizzo: ' : '   Address: ') + data.mfrAddr);
+      if (data.mfrRep) {
+        lines.push((isIt ? '   Mandatario UE: ' : '   EU Authorized Representative: ') + data.mfrRep);
+      }
+      lines.push('');
+      if (isDoi) {
+        lines.push(isIt
+          ? '3. La presente Dichiarazione di Incorporazione UE è rilasciata sotto la responsabilità esclusiva del fabbricante. Si dichiara che la quasi-macchina sopra identificata soddisfa i pertinenti requisiti essenziali di sicurezza e tutela della salute applicati e descritti nella documentazione tecnica pertinente.'
+          : '3. This EU Declaration of Incorporation is issued under the sole responsibility of the manufacturer. The partly completed machinery identified above complies with the applicable essential health and safety requirements documented in the relevant technical documentation.');
+        lines.push('');
+        lines.push(isIt
+          ? '   La quasi-macchina NON deve essere messa in servizio finché la macchina finale in cui sarà incorporata non sia stata dichiarata conforme ai requisiti della normativa macchine applicabile.'
+          : '   The partly completed machinery MUST NOT be put into service until the final machinery into which it is to be incorporated has been declared in conformity with the applicable machinery legislation.');
+      } else {
+        lines.push(isIt
+          ? '3. La presente Dichiarazione di Conformità UE è rilasciata sotto la responsabilità esclusiva del fabbricante.'
+          : '3. This EU Declaration of Conformity is issued under the sole responsibility of the manufacturer.');
+        lines.push(isIt
+          ? '4. L\'oggetto della dichiarazione sopra descritto è conforme alla pertinente normativa di armonizzazione dell\'Unione:'
+          : '4. The object of the declaration described above is in conformity with the relevant Union harmonisation legislation:');
+      }
+      if (data.dirs.length > 0) {
+        data.dirs.forEach(function (d) {
+          lines.push('   - ' + DIR_LABELS[d][lang]);
+        });
+      } else {
+        lines.push(isIt ? '   - [Selezionare almeno una direttiva/regolamento UE]' : '   - [Select at least one EU Directive/Regulation]');
+      }
+      lines.push('');
+      lines.push(isIt ? '5. Norme armonizzate e specifiche tecniche pertinenti utilizzate:' : '5. Relevant harmonised standards and technical specifications applied:');
+      if (data.norms.length > 0) {
+        data.norms.forEach(function (n) { lines.push('   - ' + n); });
+      } else {
+        lines.push(isIt ? '   - [Inserire norme armonizzate vigenti sulla GUUE]' : '   - [Insert harmonised standards cited in the OJEU]');
+      }
+      lines.push('');
+      if (data.tfPerson) {
+        lines.push((isIt ? '6. Persona autorizzata a costituire la documentazione tecnica / Fascicolo Tecnico: ' : '6. Person authorised to compile the Technical File: ') + data.tfPerson);
+        lines.push('');
+      }
+      if (data.nbInfo) {
+        lines.push((isIt ? '7. Organismo Notificato intervenuto: ' : '7. Notified Body involved: ') + data.nbInfo + (data.nbCert ? (' — ' + (isIt ? 'Certificato: ' : 'Certificate: ') + data.nbCert) : ''));
+        lines.push('');
+      }
+      lines.push(isIt ? 'Firmato a nome e per conto di: ' + data.mfrName : 'Signed for and on behalf of: ' + data.mfrName);
+      lines.push((isIt ? 'Luogo e data di emissione: ' : 'Place and date of issue: ') + data.signPlace + ', ' + data.signDate);
+      lines.push((isIt ? 'Nome e funzione: ' : 'Name and function: ') + data.signName + ' — ' + data.signRole);
+      lines.push((isIt ? 'Firma: ' : 'Signature: ') + '____________________________________');
+      return lines.join('\n');
+    }
+
+    let lastText = '';
+
+    function generate() {
+      const dirs = Array.from(form.querySelectorAll('input[name="dir"]:checked')).map(i => i.value);
+      const norms = normsArea.value.split('\n').map(s => s.trim()).filter(Boolean);
+      const data = {
+        docType: document.getElementById('doc-type').value,
+        lang: document.getElementById('doc-lang').value,
+        prodName: v('prod-name', '[Nome/Descrizione prodotto]'),
+        prodModel: v('prod-model', '[Modello/Codice]'),
+        prodSerial: v('prod-serial', '[Lotto / Matricola / Rev. HW-FW]'),
+        mfrName: v('mfr-name', '[Ragione sociale fabbricante]'),
+        mfrAddr: v('mfr-addr', '[Indirizzo completo sede legale]'),
+        mfrRep: v('mfr-rep', ''),
+        tfPerson: v('tf-person', ''),
+        nbInfo: v('nb-info', ''),
+        nbCert: v('nb-cert', ''),
+        signPlace: v('sign-place', '[Luogo]'),
+        signDate: v('sign-date', '[AAAA-MM-GG]'),
+        signName: v('sign-name', '[Nome e Cognome]'),
+        signRole: v('sign-role', '[Legale Rappresentante / Delegato]'),
+        dirs: dirs,
+        norms: norms
+      };
+
+      const warnings = [];
+      if (dirs.includes('RED') && (dirs.includes('EMC') || dirs.includes('LVD'))) {
+        warnings.push('Coerenza RED: per un apparecchio radio la Direttiva RED (2014/53/UE) assorbe i requisiti essenziali EMC (art. 3.1b) e Safety (art. 3.1a). Di norma nella DoC UE non si citano EMC 2014/30/UE e LVD 2014/35/UE separatamente.');
+      }
+      if (dirs.includes('MD2006') && dirs.includes('MR2023')) {
+        warnings.push('Transizione Macchine: hai selezionato sia 2006/42/CE sia (UE) 2023/1230. Verifica la data effettiva di immissione sul mercato: fino al 19 gennaio 2027 si applica la 2006/42/CE, dal 20 gennaio 2027 esclusivamente il Regolamento (UE) 2023/1230.');
+      } else if (dirs.includes('MD2006')) {
+        warnings.push('Promemoria scadenza 20 gennaio 2027: dal 20/01/2027 la Direttiva Macchine 2006/42/CE viene abrogata e sostituita dal Regolamento (UE) 2023/1230.');
+      }
+      if ((dirs.includes('MD2006') || dirs.includes('MR2023') || data.docType === 'doi') && !data.tfPerson) {
+        warnings.push('Fascicolo Tecnico Macchine: si consiglia di indicare nome e indirizzo della persona autorizzata a costituire il Fascicolo Tecnico / documentazione tecnica pertinente.');
+      }
+      if (data.docType === 'doi') {
+        warnings.push('Nota quasi-macchine: sulla quasi-macchina NON va apposta la marcatura CE ai sensi della normativa macchine (restano eventuali altre direttive applicabili).');
+      }
+      if (dirs.length === 0) {
+        warnings.push('Seleziona almeno una direttiva o regolamento UE per completare la bozza.');
+      }
+
+      warningsBox.innerHTML = warnings.map(function (w) {
+        return '<div class="doc-warning-item">&#9888; ' + w + '</div>';
+      }).join('');
+
+      if (data.lang === 'bilingual') {
+        lastText = buildBlock('it', data) + '\n\n--------------------------------------------------\n\n' + buildBlock('en', data);
+      } else {
+        lastText = buildBlock(data.lang, data);
+      }
+
+      previewBox.textContent = lastText;
+      copyFeedback.textContent = '';
+      resultsBox.hidden = false;
+      resultsBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      generate();
+    });
+
+    form.addEventListener('reset', function () {
+      setTimeout(function () {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+        resultsBox.hidden = true;
+        copyFeedback.textContent = '';
+      }, 0);
+    });
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastText).then(function () {
+          copyFeedback.textContent = 'Bozza copiata negli appunti.';
+        }).catch(function () {
+          copyFeedback.textContent = 'Seleziona e copia il testo dal riquadro sopra.';
+        });
+      } else {
+        copyFeedback.textContent = 'Clipboard non disponibile: seleziona il testo manualmente.';
+      }
+    });
+
+    dlBtn.addEventListener('click', function () {
+      if (!lastText) return;
+      const blob = new Blob([lastText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bozza-dichiarazione-conformita-ue.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    printBtn.addEventListener('click', function () {
+      if (!lastText) return;
+      document.body.classList.add('printing-doc');
+      window.print();
+      setTimeout(function () {
+        document.body.classList.remove('printing-doc');
+      }, 500);
+    });
+  })();
+  </script>
+
+</body>
+</html>
