@@ -37,6 +37,11 @@ Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a 
 - Crunchbase: https://www.crunchbase.com/organization/tech-compliance-italia
 - F6S: https://www.f6s.com/tech-compliance-italia1
 - Medium: https://medium.com/@techcomplianceitalia
+- DEV Community: https://dev.to/danspado
+- Hashnode: https://techcomplianceitalia.hashnode.dev/
+- Substack: https://techcomplianceitalia.substack.com/
+- Speaker Deck: https://speakerdeck.com/tci
+- Zenodo (Checklist DOI `10.5281/zenodo.25760706`): https://zenodo.org/records/25760706
 - GitHub Checklists Open-Source: https://github.com/Danspado/ce-compliance-checklists-it
 - Copertura: tutto il territorio nazionale (Italia)
 - Privacy: https://www.techcomplianceitalia.it/privacy/
