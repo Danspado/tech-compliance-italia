@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifica Direttive CE e Scadenze 2027 | Wizard Gratuito TCI</title>
+  <meta name="description" content="Strumento gratuito interattivo: scopri in 6 domande quali direttive e regolamenti UE si applicano al tuo prodotto (EMC, LVD, RED, RoHS, Macchine 2023/1230, CRA 2027, MDR)." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Verifica Direttive CE e Scadenze 2027 | Wizard Gratuito TCI" />
+  <meta property="og:description" content="Strumento gratuito interattivo: scopri in 6 domande quali direttive e regolamenti UE si applicano al tuo prodotto (EMC, LVD, RED, RoHS, Macchine 2023/1230, CRA 2027, MDR)." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Verifica Direttive CE e Scadenze 2027 | Wizard Gratuito TCI" />
+  <meta name="twitter:description" content="Strumento gratuito interattivo: scopri in 6 domande quali direttive e regolamenti UE si applicano al tuo prodotto (EMC, LVD, RED, RoHS, Macchine 2023/1230, CRA 2027, MDR)." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/#app",
+        "name": "Wizard Verifica Direttive CE e Scadenze UE 2027",
+        "url": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/",
+        "description": "Strumento web gratuito per una pre-analisi orientativa delle direttive e dei regolamenti europei applicabili a prodotti elettronici, IoT, macchine industriali e dispositivi medicali.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "it-IT",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it/",
+          "email": "info@techcomplianceitalia.it",
+          "telephone": "+39 392 890 6731"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techcomplianceitalia.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Strumenti", "item": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/" },
+          { "@type": "ListItem", "position": 3, "name": "Verifica Direttive CE", "item": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Questo strumento sostituisce una pre-analisi normativa formale o la Dichiarazione di Conformità UE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Il wizard fornisce una prima mappatura orientativa utile in fase di concetto o revisione interna. La selezione definitiva di direttive, esclusioni e norme armonizzate richiede la verifica puntuale dell'architettura, della destinazione d'uso e del testo vigente sulla Gazzetta Ufficiale UE."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Se il prodotto integra un modulo radio (Wi-Fi/BLE/LoRa), devo applicare sia RED che EMC e LVD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No: per le apparecchiature radio la Direttiva RED (2014/53/UE) assorbe i requisiti essenziali di sicurezza elettrica (art. 3.1a, senza soglia minima di tensione) e di compatibilità elettromagnetica (art. 3.1b). Restano separati e cumulabili obblighi come RoHS, Regolamento Macchine o Cyber Resilience Act quando applicabili."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I dati inseriti nel wizard vengono inviati a server esterni o salvati?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Tutto il calcolo avviene localmente nel browser tramite JavaScript senza cookie di profilazione e senza trasmissione delle risposte tecniche verso server esterni."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quali sono le due grandi scadenze normative UE del 2027 da considerare?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il 20 gennaio 2027 entra in piena applicazione il Regolamento Macchine (UE) 2023/1230 (sostituendo la Direttiva 2006/42/CE). Nel dicembre 2027 diventa pienamente applicabile il Cyber Resilience Act (Regolamento UE 2024/2847), mentre gli obblighi di segnalazione vulnerabilità dell'art. 14 sono già operativi dal 2026."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1d5fa81f-17c1-4dcb-86fa-21f79ef0e4de"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#ffffff" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00d4ff" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#ffffff" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00d4ff" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#ffffff" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00d4ff" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/">Guide Tecniche</a>
+        <a href="/strumenti/verifica-direttive-ce/" aria-current="page">Strumenti</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <span aria-current="page">Verifica Direttive CE</span>
+      </nav>
+      <div class="section-tag">Strumento gratuito &bull; Calcolo locale nel browser</div>
+      <h1>Quali direttive CE e scadenze 2027 si applicano al mio prodotto?</h1>
+      <p>Rispondi a 6 domande tecniche per ottenere subito una mappa orientativa tra EMC, LVD, RED, RoHS, Regolamento Macchine (UE) 2023/1230, Cyber Resilience Act (CRA) e MDR, con norme armonizzate indicative e collegamenti operativi.</p>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="quick-answer" style="max-width:920px;margin:0 auto 28px;">
+          <span class="quick-answer-label">Privacy e metodo</span>
+          <p>Il calcolo avviene al 100% nel tuo browser: nessun dato di prodotto viene inviato o registrato. Questo wizard supporta la pre-analisi iniziale di PMI, team R&amp;D e startup hardware; per la Dichiarazione di Conformità UE occorre sempre confermare perimetro e norme vigenti sulla GUUE.</p>
+        </div>
+
+        <form id="ce-wizard-form" class="wizard-card" novalidate>
+          <fieldset class="wizard-step">
+            <legend class="wizard-step-title"><span class="wizard-step-num">1</span>Alimentazione elettrica del prodotto</legend>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="power" value="selv" checked />
+                <div><strong>Batteria / SELV</strong><span>&le; 50 V AC oppure &le; 75 V DC (USB, 12/24/48 V DC)</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="power" value="mains" />
+                <div><strong>Rete AC o alta tensione DC</strong><span>230/400 V AC o &gt; 50 V AC / &gt; 75 V DC (incluso adattatore in confezione)</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="power" value="none" />
+                <div><strong>Nessuna alimentazione attiva</strong><span>Solo struttura meccanica / passiva senza circuiti</span></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wizard-step">
+            <legend class="wizard-step-title"><span class="wizard-step-num">2</span>Funzionalità radio / wireless</legend>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="radio" value="none" checked />
+                <div><strong>Nessuna interfaccia radio</strong><span>Solo connessioni cablate o stand-alone</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="radio" value="short" />
+                <div><strong>Wi-Fi, BLE, Zigbee, LoRa, NFC</strong><span>Anche integrando un modulo radio già certificato CE</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="radio" value="cell" />
+                <div><strong>Cellulare (4G/5G/NB-IoT) o GNSS</strong><span>Connessioni geografiche, LTE-M o ricevitori satellitari</span></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wizard-step">
+            <legend class="wizard-step-title"><span class="wizard-step-num">3</span>Tipologia meccanica e di automazione</legend>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="type" value="electronics" checked />
+                <div><strong>Elettronica, IoT o sensore</strong><span>Schede, apparecchi da banco, gateway, elettronica industriale</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="type" value="machine" />
+                <div><strong>Macchina o cella automatizzata</strong><span>Insieme con parti mobili azionate, robot o impianti speciali</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="type" value="partly" />
+                <div><strong>Quasi-macchina</strong><span>Assieme destinato ad essere incorporato in un'altra macchina</span></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wizard-step">
+            <legend class="wizard-step-title"><span class="wizard-step-num">4</span>Firmware e connettività digitale</legend>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="digital" value="none" checked />
+                <div><strong>Nessun firmware / rete</strong><span>Elettronica analogica o logica cablata senza interfacce dati</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="digital" value="connected" />
+                <div><strong>Firmware o interfaccia digitale</strong><span>Connessione diretta/indiretta a rete, cloud, USB, Ethernet o bus</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="digital" value="critical" />
+                <div><strong>Funzioni critiche di sicurezza</strong><span>Controllo safety, accesso, gestione dati personali o pagamenti</span></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wizard-step">
+            <legend class="wizard-step-title"><span class="wizard-step-num">5</span>Destinazione medicale</legend>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="medical" value="no" checked />
+                <div><strong>No</strong><span>Uso industriale, commerciale, professionale o consumer</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="medical" value="yes" />
+                <div><strong>Sì — Dispositivo medicale</strong><span>Apparecchio elettromedicale o dispositivo regolato da MDR</span></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wizard-step">
+            <legend class="wizard-step-title"><span class="wizard-step-num">6</span>Quando prevedi l'immissione sul mercato UE?</legend>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="timing" value="2026" />
+                <div><strong>Entro fine 2026 / già in commercio</strong><span>Prodotto attivo o rilascio immediato</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="timing" value="2027_mid" checked />
+                <div><strong>Gennaio – Novembre 2027</strong><span>Già sotto Regolamento Macchine 2023/1230</span></div>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="timing" value="2027_dec" />
+                <div><strong>Dicembre 2027 o oltre</strong><span>Piena applicazione anche del Cyber Resilience Act</span></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="wizard-actions">
+            <button type="submit" class="btn-primary" data-umami-event="wizard-ce-calculate">Calcola direttive applicabili</button>
+            <button type="reset" class="btn-outline">Reimposta risposte</button>
+          </div>
+        </form>
+
+        <section id="wizard-results" class="wizard-results" aria-live="polite" hidden>
+          <h2>Risultato orientativo di pre-analisi UE</h2>
+          <p id="wizard-summary-text" class="wizard-results-intro"></p>
+          <div id="wizard-result-list" class="result-grid"></div>
+          <div class="callout" style="margin:18px 0 22px;">
+            <strong>Avvertenza metodologica:</strong> Tech Compliance Italia eroga consulenza ingegneristica B2B e <strong>non è un laboratorio accreditato né un Organismo Notificato</strong>. Il riepilogo generato qui sopra non sostituisce la valutazione legale/normativa sul prodotto finito né la Dichiarazione di Conformità UE.
+          </div>
+          <div class="wizard-actions">
+            <button type="button" id="wizard-copy-btn" class="btn-dark" data-umami-event="wizard-ce-copy">Copia riepilogo tecnico</button>
+            <a href="/risorse/checklist-precompliance-ce-cra.pdf" class="btn-outline" data-umami-event="download-checklist-pdf" download>Scarica Checklist PDF</a>
+            <a id="wizard-mailto-link" href="mailto:info@techcomplianceitalia.it?subject=Richiesta%20pre-analisi%20CE" class="btn-primary" data-umami-event="click-email">Richiedi pre-analisi tecnica</a>
+            <span id="wizard-copy-feedback" class="wizard-copy-feedback" role="status"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Domande frequenti</div>
+          <h2>Chiarimenti sul perimetro normativo UE</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Questo strumento sostituisce una pre-analisi normativa formale o la Dichiarazione di Conformità UE?</summary>
+            <p>No. Il wizard fornisce una prima mappatura orientativa utile in fase di concetto o revisione interna. La selezione definitiva di direttive, esclusioni e norme armonizzate richiede la verifica puntuale dell'architettura, della destinazione d'uso e del testo vigente sulla Gazzetta Ufficiale UE.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Se il prodotto integra un modulo radio (Wi-Fi/BLE/LoRa), devo applicare sia RED che EMC e LVD?</summary>
+            <p>No: per le apparecchiature radio la Direttiva RED (2014/53/UE) assorbe i requisiti essenziali di sicurezza elettrica (art. 3.1a, senza soglia minima di tensione) e di compatibilità elettromagnetica (art. 3.1b). Restano separati e cumulabili obblighi come RoHS, Regolamento Macchine o Cyber Resilience Act quando applicabili.</p>
+          </details>
+          <details class="faq-item">
+            <summary>I dati inseriti nel wizard vengono inviati a server esterni o salvati?</summary>
+            <p>No. Tutto il calcolo avviene localmente nel browser tramite JavaScript senza cookie di profilazione e senza trasmissione delle risposte tecniche verso server esterni.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quali sono le due grandi scadenze normative UE del 2027 da considerare?</summary>
+            <p>Il 20 gennaio 2027 entra in piena applicazione il Regolamento Macchine (UE) 2023/1230 (sostituendo la Direttiva 2006/42/CE). Nel dicembre 2027 diventa pienamente applicabile il Cyber Resilience Act (Regolamento UE 2024/2847), mentre gli obblighi di segnalazione vulnerabilità dell'art. 14 sono già operativi dal 2026.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Hai dubbi su una norma armonizzata o su un caso ibrido?</h2>
+            <p>Inviaci una descrizione sintetica del prodotto (alimentazione, radio, meccanica e mercato target): impostiamo una pre-analisi tecnica chiara prima di prenotare il laboratorio.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it" class="btn-primary">info@techcomplianceitalia.it</a>
+            <a data-umami-event="click-phone" href="tel:+393928906731" class="btn-secondary">+39 392 890 6731</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/strumenti/verifica-direttive-ce/">Wizard Direttive CE</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a data-umami-event="click-phone" href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a data-umami-event="click-linkedin" href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const form = document.getElementById('ce-wizard-form');
+    const resultsBox = document.getElementById('wizard-results');
+    const resultList = document.getElementById('wizard-result-list');
+    const summaryText = document.getElementById('wizard-summary-text');
+    const copyBtn = document.getElementById('wizard-copy-btn');
+    const copyFeedback = document.getElementById('wizard-copy-feedback');
+    const mailtoLink = document.getElementById('wizard-mailto-link');
+    let lastPlainSummary = '';
+
+    function getVal(name) {
+      const checked = form.querySelector('input[name="' + name + '"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    function addItem(items, obj) {
+      items.push(obj);
+    }
+
+    function compute() {
+      const power = getVal('power');
+      const radio = getVal('radio');
+      const type = getVal('type');
+      const digital = getVal('digital');
+      const medical = getVal('medical');
+      const timing = getVal('timing');
+
+      const items = [];
+      const hasRadio = radio !== 'none';
+      const isPowered = power !== 'none';
+      const isMachine = type === 'machine' || type === 'partly';
+      const isDigital = digital !== 'none' || hasRadio;
+
+      if (medical === 'yes') {
+        addItem(items, {
+          title: 'Regolamento Dispositivi Medicali — MDR (UE) 2017/745',
+          badge: 'Applicabile',
+          badgeClass: 'badge-mandatory',
+          cardClass: '',
+          desc: 'Disciplina classificazione del dispositivo, valutazione clinica, gestione del rischio ISO 14971 e documentazione tecnica. Se il prodotto è elettromedicale, la sicurezza elettrica e l\'EMC seguono la serie IEC 60601.',
+          norms: 'Norme tipiche: EN ISO 14971, EN 60601-1, EN 60601-1-2.',
+          linkText: 'Vai al servizio Dispositivi Medicali MDR',
+          linkHref: '/servizi/dispositivi-medicali-mdr/'
+        });
+      }
+
+      if (hasRadio && medical === 'no') {
+        addItem(items, {
+          title: 'Direttiva Apparecchiature Radio — RED 2014/53/UE',
+          badge: 'Applicabile (assorbe EMC/LVD)',
+          badgeClass: 'badge-mandatory',
+          cardClass: '',
+          desc: 'Per un prodotto radio la RED assorbe sia i requisiti di sicurezza elettrica (art. 3.1a, senza soglia minima di tensione) sia quelli EMC (art. 3.1b), oltre all\'uso efficiente dello spettro (art. 3.2). Anche con modulo Wi-Fi/BLE/LoRa/cellulare già certificato CE, il fabbricante del prodotto host deve validare l\'integrazione finale.',
+          norms: 'Norme tipiche: EN 301 489-x, ' + (radio === 'cell' ? 'EN 301 908 / EN 303 413' : 'EN 300 328 / EN 300 220') + ', EN 62368-1, EN 62311.',
+          linkText: 'Leggi la guida sui moduli radio certificati CE',
+          linkHref: '/guide/modulo-radio-certificato-ce-test-emc-red/'
+        });
+        if (isDigital) {
+          addItem(items, {
+            title: 'RED art. 3.3 (d, e, f) — Cybersecurity apparecchi radio',
+            badge: 'Cybersecurity attiva',
+            badgeClass: 'badge-warn',
+            cardClass: 'is-cyber',
+            desc: 'Obbligatorio verificare l\'applicabilità dei requisiti delegati su protezione della rete (d), dati personali e privacy (e) e prevenzione frodi (f) con attenzione ad accessi, credenziali e aggiornamenti firmware.',
+            norms: 'Norme tipiche: serie EN 18031-1 / -2 / -3.',
+            linkText: 'Approfondisci RED 3.3 e CRA',
+            linkHref: '/guide/cyber-resilience-act-red-3-3-guida-pmi/'
+          });
+        }
+      } else if (isPowered && medical === 'no') {
+        addItem(items, {
+          title: 'Direttiva Compatibilità Elettromagnetica — EMC 2014/30/UE',
+          badge: 'Applicabile',
+          badgeClass: 'badge-mandatory',
+          cardClass: '',
+          desc: 'Richiede che il prodotto non generi disturbi elettromagnetici eccessivi (emissioni condotte/irradiate) e mantenga un\'immunità adeguata (ESD, Burst, Surge, RF) nell\'ambiente dichiarato.',
+          norms: 'Norme tipiche: EN 55032 / EN 55035 oppure EN IEC 61000-6-2 / -6-4.',
+          linkText: 'Scopri la Design Review EMC preventiva',
+          linkHref: '/servizi/consulenza-emc-design-review/'
+        });
+        if (power === 'mains') {
+          addItem(items, {
+            title: 'Direttiva Bassa Tensione — LVD 2014/35/UE',
+            badge: 'Applicabile',
+            badgeClass: 'badge-mandatory',
+            cardClass: '',
+            desc: 'Copre la sicurezza elettrica (50–1000 V AC e 75–1500 V DC), comprese distanze di isolamento (clearance/creepage), prove di guasto singolo, continuità di terra PE e componenti critici.',
+            norms: 'Norme tipiche: EN IEC 62368-1, EN 61010-1, EN 60335-1 o EN 60204-1.',
+            linkText: 'Vai al servizio Marcatura CE Elettronica',
+            linkHref: '/servizi/marcatura-ce-elettronica-iot/'
+          });
+        }
+      }
+
+      if (isPowered) {
+        addItem(items, {
+          title: 'Direttiva RoHS 2011/65/UE (restrizione sostanze pericolose)',
+          badge: 'Applicabile',
+          badgeClass: 'badge-mandatory',
+          cardClass: '',
+          desc: 'Si applica alle apparecchiature elettriche ed elettroniche (AEE) e richiede la raccolta strutturata delle dichiarazioni materiali dei fornitori per ogni componente e saldatura della BOM.',
+          norms: 'Norma armonizzata: EN IEC 63000.',
+          linkText: 'Leggi la guida al Fascicolo Tecnico CE',
+          linkHref: '/guide/fascicolo-tecnico-marcatura-ce-guida-completa/'
+        });
+      }
+
+      if (isMachine) {
+        const is2027 = timing !== '2026';
+        addItem(items, {
+          title: type === 'partly'
+            ? 'Quasi-macchina: Regolamento Macchine (UE) 2023/1230 (da 2006/42/CE)'
+            : 'Macchina: Regolamento Macchine (UE) 2023/1230 (da 2006/42/CE)',
+          badge: is2027 ? 'Obbligatorio dal 20 gen 2027' : 'Transizione imminente (20 gen 2027)',
+          badgeClass: 'badge-2027',
+          cardClass: 'is-2027',
+          desc: (type === 'partly'
+            ? 'Richiede documentazione tecnica pertinente, istruzioni di assemblaggio e Dichiarazione di Incorporazione UE. '
+            : 'Richiede valutazione dei rischi EN ISO 12100, Fascicolo Tecnico Allegato IV e Dichiarazione di Conformità UE. ')
+            + (isDigital
+              ? 'Essendo presente firmware/connettività, valutare con priorità il requisito RESS 1.1.9 (protezione contro la corruzione di dati/software di sicurezza).'
+              : 'Verificare subito il passaggio formale e sostanziale dall\'attuale Direttiva 2006/42/CE all\'Allegato III del Regolamento 2023/1230.'),
+          norms: 'Norme tipiche: EN ISO 12100, EN 60204-1, EN ISO 13849-1 (PLr).',
+          linkText: 'Leggi cosa cambia nel Regolamento Macchine 2027',
+          linkHref: '/guide/regolamento-macchine-2023-1230-cosa-cambia-2027/'
+        });
+      }
+
+      if (isDigital && medical === 'no') {
+        const isFullCra = timing === '2027_dec';
+        addItem(items, {
+          title: 'Cyber Resilience Act — CRA (Regolamento UE 2024/2847)',
+          badge: isFullCra ? 'Piena applicazione (dic 2027)' : 'Obblighi art. 14 già attivi (piena app. dic 2027)',
+          badgeClass: 'badge-2027',
+          cardClass: 'is-cyber',
+          desc: 'Riguarda i prodotti con elementi digitali connessi direttamente o indirettamente a dispositivi o reti (anche solo via Ethernet, USB o bus industriali). Richiede progettazione secure-by-default, chiusura porte di debug, aggiornamenti firmati, SBOM e processo di vulnerability handling.',
+          norms: 'Azioni chiave: inventario/SBOM, gestione CVE, periodo di supporto di sicurezza.',
+          linkText: 'Vai al servizio Cybersecurity RED e CRA',
+          linkHref: '/servizi/cybersecurity-red-cra/'
+        });
+      }
+
+      if (items.length === 0) {
+        addItem(items, {
+          title: 'Valutazione sicurezza generale del prodotto (GPSR — Reg. UE 2023/988)',
+          badge: 'Verifica applicabilità',
+          badgeClass: 'badge-warn',
+          cardClass: '',
+          desc: 'Per prodotti privi di parti elettriche, radio, firmware e meccanica azionata potrebbero non scattare le direttive di Marcatura CE elettronica/macchine, ma resta obbligatorio verificare il Regolamento sulla Sicurezza Generale dei Prodotti (GPSR) o eventuali direttive di nicchia.',
+          norms: 'Verificare destinazione d\'uso, fascia utenti e normative settoriali specifiche.',
+          linkText: 'Approfondisci Analisi dei Rischi e Fascicolo Tecnico',
+          linkHref: '/servizi/fascicolo-tecnico-analisi-rischi/'
+        });
+      } else {
+        addItem(items, {
+          title: 'Fascicolo Tecnico, Analisi dei Rischi e Dichiarazione di Conformità UE',
+          badge: 'Sempre richiesto per Marcatura CE',
+          badgeClass: 'badge-mandatory',
+          cardClass: '',
+          desc: 'Al di là dei singoli test di laboratorio, il fabbricante deve raccogliere disegni, schemi, BOM critica, valutazione dei rischi, report di prova, manuale d\'istruzioni, fac-simile targhetta CE e conservare il dossier per il periodo previsto (tipicamente 10 anni).',
+          norms: 'Raccordo tra tutti i regolamenti applicabili in un unico dossier coerente.',
+          linkText: 'Scarica la Checklist Pre-Compliance PDF gratuita',
+          linkHref: '/risorse/checklist-precompliance-ce-cra/'
+        });
+      }
+
+      resultList.innerHTML = items.map(function (it) {
+        return '<article class="result-item ' + it.cardClass + '">'
+          + '<div class="result-item-head"><h3>' + it.title + '</h3>'
+          + '<span class="result-badge ' + it.badgeClass + '">' + it.badge + '</span></div>'
+          + '<p>' + it.desc + '</p>'
+          + '<p class="result-norms">' + it.norms + ' &mdash; <a href="' + it.linkHref + '">' + it.linkText + ' &rarr;</a></p>'
+          + '</article>';
+      }).join('');
+
+      summaryText.textContent = 'Sulla base delle risposte selezionate emergono ' + items.length + ' aree normative/documentali principali da presidiare:';
+
+      const plainLines = [
+        'Pre-analisi orientativa Direttive CE (Tech Compliance Italia)',
+        'Profilo: alimentazione=' + power + ', radio=' + radio + ', tipologia=' + type + ', digitale=' + digital + ', medicale=' + medical + ', mercato=' + timing,
+        '',
+        'Quadro emerso:'
+      ].concat(items.map(function (it, idx) {
+        return (idx + 1) + '. ' + it.title + ' [' + it.badge + ']';
+      })).concat([
+        '',
+        'Nota: stima orientativa generata su https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/ (consulenza B2B, non laboratorio accreditato né Organismo Notificato).'
+      ]);
+      lastPlainSummary = plainLines.join('\n');
+
+      const mailBody = encodeURIComponent('Buongiorno,\n\navrei piacere di confrontarmi sulla pre-analisi CE del nostro prodotto.\n\n' + lastPlainSummary);
+      mailtoLink.href = 'mailto:info@techcomplianceitalia.it?subject=' + encodeURIComponent('Pre-analisi Direttive CE - Tech Compliance Italia') + '&body=' + mailBody;
+
+      copyFeedback.textContent = '';
+      resultsBox.hidden = false;
+      resultsBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      compute();
+    });
+
+    form.addEventListener('reset', function () {
+      setTimeout(function () {
+        resultsBox.hidden = true;
+        copyFeedback.textContent = '';
+      }, 0);
+    });
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastPlainSummary) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastPlainSummary).then(function () {
+          copyFeedback.textContent = 'Riepilogo copiato negli appunti.';
+        }).catch(function () {
+          copyFeedback.textContent = 'Seleziona manualmente il riepilogo qui sopra.';
+        });
+      } else {
+        copyFeedback.textContent = 'Clipboard non disponibile in questo browser.';
+      }
+    });
+  })();
+  </script>
+
+</body>
+</html>

@@ -18,8 +18,11 @@ Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a 
 - [Errori EMC sul PCB: come superare la camera anecoica](https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/)
 - [Fascicolo Tecnico Marcatura CE: guida completa](https://www.techcomplianceitalia.it/guide/fascicolo-tecnico-marcatura-ce-guida-completa/)
 - [Cyber Resilience Act e RED 3.3: guida per PMI](https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/)
+- [Modulo radio certificato CE: devo rifare i test EMC e RED?](https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/)
 
-## Risorse gratuite
+## Risorse e strumenti gratuiti
+- [Wizard interattivo Verifica Direttive CE e Scadenze 2027](https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/)
+- [Checklist tecniche open-source su GitHub](https://github.com/Danspado/ce-compliance-checklists-it)
 - [Landing Checklist Pre-Compliance CE, Macchine e CRA](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra/)
 - [Download diretto Checklist Pre-Compliance PDF](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra.pdf)
 
@@ -28,5 +31,9 @@ Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a 
 - Email: info@techcomplianceitalia.it
 - Telefono: +39 392 890 6731
 - LinkedIn: https://www.linkedin.com/company/tech-compliance-italia/
+- Crunchbase: https://www.crunchbase.com/organization/tech-compliance-italia
+- F6S: https://www.f6s.com/tech-compliance-italia1
+- Medium: https://medium.com/@techcomplianceitalia
+- GitHub Checklists Open-Source: https://github.com/Danspado/ce-compliance-checklists-it
 - Copertura: tutto il territorio nazionale (Italia)
 - Privacy: https://www.techcomplianceitalia.it/privacy/

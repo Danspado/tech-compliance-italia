@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulo radio certificato CE: devo rifare i test EMC e RED? | TCI</title>
+  <meta name="description" content="Integra Wi-Fi, BLE, ESP32, LoRa o modulo cellulare già certificato CE? Scopri quali test EMC e RED restano obbligatori sul prodotto finito secondo ETSI EG 203 367." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Modulo radio certificato CE: devo rifare i test EMC e RED? | TCI" />
+  <meta property="og:description" content="Integra Wi-Fi, BLE, ESP32, LoRa o modulo cellulare già certificato CE? Scopri quali test EMC e RED restano obbligatori sul prodotto finito secondo ETSI EG 203 367." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Modulo radio certificato CE: devo rifare i test EMC e RED? | TCI" />
+  <meta name="twitter:description" content="Integra Wi-Fi, BLE, ESP32, LoRa o modulo cellulare già certificato CE? Scopri quali test EMC e RED restano obbligatori sul prodotto finito secondo ETSI EG 203 367." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/#article",
+        "headline": "Modulo Wi-Fi, BLE o cellulare già certificato CE: devo rifare i test EMC e RED sul prodotto finale?",
+        "description": "Integra Wi-Fi, BLE, ESP32, LoRa o modulo cellulare già certificato CE? Scopri quali test EMC e RED restano obbligatori sul prodotto finito secondo ETSI EG 203 367.",
+        "inLanguage": "it-IT",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/",
+        "image": "https://www.techcomplianceitalia.it/assets/og-banner.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techcomplianceitalia.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Guide Tecniche", "item": "https://www.techcomplianceitalia.it/guide/" },
+          { "@type": "ListItem", "position": 3, "name": "Modulo radio certificato CE e test EMC/RED", "item": "https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Basta la Dichiarazione di Conformità UE del produttore del modulo ESP32/BLE per marcare CE il mio dispositivo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. In Unione Europea la Marcatura CE di un modulo radio non si trasferisce automaticamente al prodotto host finale. Il fabbricante del prodotto finito deve redigere una propria Dichiarazione di Conformità UE sotto la Direttiva RED (2014/53/UE) basata su una valutazione tecnica ed evidenze di prova sul sistema completo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quali test si possono generalmente evitare usando un modulo precertificato e integrato correttamente?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se il modulo è alimentato e utilizzato esattamente nelle condizioni previste dal manuale d'integrazione (stessa antenna o guadagno equivalente, firmware radio bloccato, potenza TX invariata), spesso è possibile riutilizzare i report RF condotti del costruttore del modulo (banda occupata, densità spettrale, stabilità di frequenza) dopo verifica documentale con il laboratorio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quali test restano praticamente sempre obbligatori sul prodotto host finale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vanno eseguiti sul prodotto finito le prove EMC complete (EN 301 489-x: emissioni condotte/irradiate e immunità ESD, Surge, Burst, campi RF), le emissioni spurie radiate con trasmettitore attivo (verifica integrazione antenna/enclosure), la sicurezza elettrica (art. 3.1a, senza soglia minima di tensione) e la valutazione EMF/SAR e cybersecurity RED art. 3.3."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cosa succede se cambio l'antenna PCB o uso un'antenna esterna con guadagno maggiore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cambiare geometria di antenna, pista coplanare, connettore u.FL/SMA o guadagno superiore a quello testato sul modulo modifica la potenza isotropica irradiata equivalente (EIRP) e le emissioni spurie. In questo caso il report radio del modulo non copre più la nuova configurazione e occorre ripetere le verifiche RF radiate e ricalcolare l'esposizione EMF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1d5fa81f-17c1-4dcb-86fa-21f79ef0e4de"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#FFFFFF" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00A8D6" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00A8D6" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00A8D6" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/" aria-current="page">Guide Tecniche</a>
+        <a href="/strumenti/verifica-direttive-ce/">Strumenti</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/guide/">Guide Tecniche</a> &rsaquo; <span aria-current="page">Modulo radio certificato CE</span>
+      </nav>
+      <div class="section-tag">Direttiva RED &amp; IoT &bull; Tempo di lettura: 8 min</div>
+      <h1>Modulo Wi-Fi, BLE o cellulare già certificato CE: devo rifare i test EMC e RED?</h1>
+      <p>Una delle convinzioni più costose per startup IoT e uffici R&amp;D è pensare che basti saldare un modulo precertificato per evitare le prove di laboratorio. Ecco cosa si riutilizza davvero e cosa resta obbligatorio sul prodotto finito secondo la Direttiva 2014/53/UE e le linee guida ETSI EG 203 367.</p>
+      <div class="pills">
+        <span class="pill">RED 2014/53/UE</span>
+        <span class="pill">ETSI EG 203 367</span>
+        <span class="pill">EN 301 489</span>
+        <span class="pill">IoT Hardware</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container article-body">
+
+        <div class="quick-answer">
+          <span class="quick-answer-label">Risposta rapida</span>
+          <p><strong>Sì, parte dei test va sempre ripetuta sul prodotto finito.</strong> Nell'UE la certificazione di un modulo radio (ESP32, BLE, LoRa, LTE) non sostituisce la Marcatura CE del dispositivo host: restano obbligatori la sicurezza elettrica RED art. 3.1(a), i test EMC completi (EN 301 489), le spurie radiate con modulo integrato e le verifiche EMF e cybersecurity art. 3.3.</p>
+        </div>
+
+        <div class="toc-box">
+          <strong>Indice dei contenuti</strong>
+          <ol>
+            <li><a href="#perche-non-basta">Perché il marchio CE del modulo non basta sul prodotto finito</a></li>
+            <li><a href="#cosa-riutilizzare">Cosa si può riutilizzare e cosa invalida i test del modulo</a></li>
+            <li><a href="#matrice-test">Matrice dei test sul prodotto host (ETSI EG 203 367)</a></li>
+            <li><a href="#errori-integrazione">I 5 errori di integrazione hardware più frequenti</a></li>
+            <li><a href="#fascicolo-doc">Fascicolo Tecnico e Dichiarazione di Conformità UE</a></li>
+            <li><a href="#checklist">Checklist operativa prima di prenotare il laboratorio</a></li>
+            <li><a href="#faq">Domande frequenti (FAQ)</a></li>
+          </ol>
+        </div>
+
+        <p>Quando un team R&amp;D progetta un sensore IoT, una scheda di controllo connessa o un gateway industriale, la scelta quasi naturale è integrare un <strong>modulo radio precertificato</strong> (Wi-Fi, Bluetooth Low Energy, Zigbee, LoRaWAN, NB-IoT o 4G/5G). A differenza del sistema statunitense FCC — che prevede un meccanismo esplicito di <em>modular approval</em> trasferibile all'host con vincoli precisi — nell'Unione Europea vige un principio diverso: la <strong>Direttiva RED (2014/53/UE)</strong> valuta il prodotto finito così come viene immesso sul mercato.</p>
+
+        <p>Usare un modulo serio e ben documentato resta comunque un enorme vantaggio economico e progettuale: riduce il rischio di fallimento radio e consente di concentrare le sessioni in laboratorio sulle verifiche realmente necessarie. Ma occorre sapere con precisione dove finisce la responsabilità del produttore del modulo e dove inizia quella del fabbricante dell'apparecchio finale.</p>
+
+        <h2 id="perche-non-basta">1. Perché il marchio CE del modulo non basta sul prodotto finito</h2>
+        <p>Non appena un modulo radio viene saldato su una scheda madre (<em>carrier PCB</em>), alimentato da un regolatore switching, affiancato da un microcontrollore, collegato a sensori o cavi esterni e chiuso in un contenitore plastico o metallico, cambiano contemporaneamente tre fattori fisici decisivi:</p>
+        <ul>
+          <li><strong>La fisica dell'antenna e delle emissioni:</strong> piani di massa, distanze dai bordi del contenitore, viti metalliche e batterie adiacenti modificano accordo d'antenna, diagramma di radiazione, potenza massima irradiata (EIRP) e livello delle armoniche.</li>
+          <li><strong>Le interazioni EMC di sistema:</strong> i cavi di alimentazione o I/O fungono da antenne parassite; un convertitore DC/DC rumoroso sul PCB host può accoppiarsi sull'alimentazione del modulo e generare spurie fuori banda oppure degradare la sensibilità del ricevitore.</li>
+          <li><strong>La sicurezza elettrica e termica:</strong> sotto la RED art. 3.1(a) <strong>non esistono soglie minime di tensione</strong> (a differenza della LVD 50 V AC / 75 V DC). Anche un nodo alimentato a batteria Li-Ion o USB deve dimostrare conformità a sicurezza elettrica, protezione termica e rischi di guasto singolo.</li>
+        </ul>
+
+        <h2 id="cosa-riutilizzare">2. Cosa si può riutilizzare e cosa invalida i test del modulo</h2>
+        <p>Le linee guida europee <strong>ETSI EG 203 367</strong> definiscono i criteri con cui un fabbricante di prodotti combinati può valutare l'impatto dell'integrazione e stabilire quali prove ripetere. Per poter riutilizzare parte delle misure RF del modulo (in particolare i <strong>test condotti</strong> su porta antenna) devono essere soddisfatte congiuntamente queste condizioni:</p>
+        <ul>
+          <li><strong>Stessa antenna o antenna equivalente:</strong> stesso tipo, geometria e guadagno massimo uguale o inferiore a quello riportato nel report del modulo (un'antenna PCB ridisegnata sulla scheda host non è identica).</li>
+          <li><strong>Firmware e potenza TX invariati:</strong> nessuna modifica ai parametri di potenza, duty cycle o canali consentiti in Europa (es. rispetto del limite di banda EU).</li>
+          <li><strong>Alimentazione pulita e disaccoppiamento coerente:</strong> tensione di lavoro entro i limiti del datasheet del modulo e filtraggio adeguato rispetto allo stadio di alimentazione host.</li>
+          <li><strong>Co-locazione controllata:</strong> assenza di un secondo trasmettitore radio attivo in contemporanea (es. BLE + LTE) non previsto dal test originario del modulo.</li>
+        </ul>
+        <p>Se anche una sola di queste condizioni cade — ad esempio si sostituisce lo stub antenna con una patch esterna ad alto guadagno, oppure due moduli radio trasmettono simultaneamente — è necessario eseguire nuove misure radio in camera anecoica e aggiornare il calcolo di esposizione ai campi elettromagnetici (EMF).</p>
+
+        <h2 id="matrice-test">3. Matrice dei test sul prodotto host (ETSI EG 203 367)</h2>
+        <p>La tabella seguente riassume l'approccio tipico adottato dai laboratori europei quando si porta in verifica un prodotto finito che integra un modulo radio certificato CE.</p>
+
+        <div class="table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Requisito RED</th>
+                <th>Norme tipiche</th>
+                <th>Riuso report modulo</th>
+                <th>Cosa va verificato sul prodotto finito</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Art. 3.1(a) — Safety elettrica</strong></td>
+                <td>EN IEC 62368-1, EN 61010-1</td>
+                <td>No (il modulo non è un apparecchio finito)</td>
+                <td>Isolamenti, batterie, alimentatore, temperature, guasto singolo e involucro completo.</td>
+              </tr>
+              <tr>
+                <td><strong>Art. 3.1(a) — EMF / SAR</strong></td>
+                <td>EN 62311, EN 50663, EN 62209</td>
+                <td>Parziale (solo calcolo base)</td>
+                <td>Valutazione alla distanza reale d'uso dal corpo umano; test SAR se potenza e prossimità lo impongono.</td>
+              </tr>
+              <tr>
+                <td><strong>Art. 3.1(b) — EMC</strong></td>
+                <td>EN 301 489-1 / -17 / -52</td>
+                <td>No</td>
+                <td>Emissioni condotte/irradiate (con TX attivo e in idle) + immunità ESD, Burst, Surge, RF condotta e irradiata sul sistema host completo.</td>
+              </tr>
+              <tr>
+                <td><strong>Art. 3.2 — Spettro Radio</strong></td>
+                <td>EN 300 328, EN 300 220, EN 301 908</td>
+                <td>Sì per prove condotte (se condizioni rispettate)</td>
+                <td><strong>Spurie radiate</strong> (<em>radiated spurious emissions</em>) con host attivo, verifica integrità potenza/antenna e casi multi-radio.</td>
+              </tr>
+              <tr>
+                <td><strong>Art. 3.3 — Cybersecurity</strong></td>
+                <td>Serie EN 18031 + raccordi CRA</td>
+                <td>No (dipende da applicazione e cloud)</td>
+                <td>Credenziali, cifratura, porte di debug, aggiornamenti firmware firmati e raccolta dati dell'intero prodotto.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="errori-integrazione">4. I 5 errori di integrazione hardware più frequenti</h2>
+        <p>Nelle Design Review su prodotti basati su ESP32, moduli nRF52/nRF53, STM32WB, moduli LoRa e cellular IoT, le bocciature in laboratorio nascono quasi sempre da dettagli evitabili prima del Gerber:</p>
+        <ol class="steps-list">
+          <li>
+            <strong>Violare la keep-out zone dell'antenna integrata</strong>
+            Rame di massa, viti, sensori metallici o battery pack posizionati troppo vicino all'antenna PCB/chip distorcono l'impedenza e possono far crescere le armoniche o costringere il firmware a trasmettere più a lungo per mantenere il collegamento.
+          </li>
+          <li>
+            <strong>Microstrip 50 &Omega; non controllata verso connettori u.FL / SMA</strong>
+            Collegare un'uscita RF a un connettore esterno senza calcolare l'impedenza della linea sullo stackup reale (spessore dielettrico, <em>coplanar waveguide</em> e via stitching) causa disadattamenti e spurie fuori banda.
+          </li>
+          <li>
+            <strong>DC/DC switching rumorosi o mancanza di disaccoppiamento RF</strong>
+            Picchi di corrente durante i burst TX (tipici su Wi-Fi e LTE/NB-IoT) uniti a layout di switching con loop larghi rientrano facilmente nei test di emissione irradiata EN 301 489 e nell'immunità ricevitore.
+          </li>
+          <li>
+            <strong>Mancanza di firmware dedicato di test in modalità continua</strong>
+            Arrivare in camera anecoica senza un'immagine firmware capace di fissare canale, modulazione e potenza TX (<em>duty cycle</em> 100% o modalità RX continua) fa perdere ore di noleggio laboratorio senza ottenere misure ripetibili.
+          </li>
+          <li>
+            <strong>Affidarsi a un "report parziale" trovato su un marketplace</strong>
+            Alcuni moduli economici offrono solo test FCC/IC o un semplice riassunto privo di report completi ETSI, Dichiarazione di Conformità UE firmata o manuale d'integrazione. Senza documentazione completa non è possibile giustificare il riuso dei test condotti.
+          </li>
+        </ol>
+
+        <h2 id="fascicolo-doc">5. Fascicolo Tecnico e Dichiarazione di Conformità UE</h2>
+        <p>Quando si prepara il <a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/">Fascicolo Tecnico CE</a> di un prodotto host con modulo radio precertificato, è buona pratica allegare una sezione dedicata all'integrazione RF che comprenda:</p>
+        <ul>
+          <li><strong>Documentazione ricevuta dal fornitore del modulo:</strong> DoC UE del modulo, report completi delle prove ETSI/EN, manuale d'integrazione e nota sulla versione hardware/firmware testata.</li>
+          <li><strong>Nota tecnica di correlazione ETSI EG 203 367:</strong> dimostrazione scritta che motiva quali test condotti sono stati riutilizzati e perché l'integrazione sull'host non altera tali risultati.</li>
+          <li><strong>Evidenze delle prove eseguite sull'host completo:</strong> report EMC EN 301 489, verifiche RF radiate/spurie, valutazione EMF/SAR, safety elettrica e documentazione RED art. 3.3 / <a href="/guide/cyber-resilience-act-red-3-3-guida-pmi/">Cyber Resilience Act</a>.</li>
+          <li><strong>Dichiarazione di Conformità UE del prodotto finito:</strong> emessa e firmata dal fabbricante del prodotto host (non una copia di quella del modulo), citando RED 2014/53/UE, RoHS 2011/65/UE e le norme effettivamente applicate.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Nota metodologica:</strong> Tech Compliance Italia fornisce consulenza ingegneristica B2B su tutta Italia (non è un laboratorio accreditato né un Organismo Notificato). Ti aiutiamo a verificare la documentazione del modulo, ottimizzare il PCB host e definire il piano prove minimo con i laboratori terzi prima di bloccare il budget di test.
+        </div>
+
+        <h2 id="checklist">6. Checklist operativa prima di prenotare il laboratorio</h2>
+        <div class="checklist-box">
+          <h3>8 controlli essenziali per prodotti host con modulo radio</h3>
+          <ul>
+            <li>Disponibilità di DoC UE firmata, report RF completi e guida di integrazione del modulo selezionato.</li>
+            <li>Verifica della coerenza dell'antenna finale (tipo e guadagno &le; valore testato dal fornitore del modulo).</li>
+            <li>Controllo layout PCB: <em>keep-out zone</em> rispettata, linea 50 &Omega; adattata e filtraggio switching lontano dall'area RF.</li>
+            <li>Valutazione co-locazione se sono presenti più trasmettitori contemporanei (es. Wi-Fi + LTE o sub-GHz + BLE).</li>
+            <li>Revisione safety elettrica (art. 3.1a) su alimentazione, batteria Li-Ion, protezioni termiche e coinvolgimento involucro.</li>
+            <li>Verifica requisiti di cybersecurity RED art. 3.3 (EN 18031) e raccordo con la roadmap CRA 2027 (SBOM e aggiornamenti firmati).</li>
+            <li>Preparazione del firmware di test per canali basso/medio/alto e modalità RX/TX controllata in camera anecoica.</li>
+            <li>Definizione preventiva di configurazione <em>worst-case</em> e criteri prestazionali A/B/C per le prove EMC EN 301 489.</li>
+          </ul>
+        </div>
+
+        <p>Non sei sicuro di quali direttive si applichino al tuo dispositivo? Prova subito il nostro <a href="/strumenti/verifica-direttive-ce/"><strong>Wizard interattivo Verifica Direttive CE</strong></a> oppure scopri come riduciamo i re-spin nella pagina <a href="/servizi/consulenza-emc-design-review/"><strong>Consulenza EMC e Design Review</strong></a>.</p>
+
+        <h2 id="faq">7. Domande frequenti (FAQ)</h2>
+        <div class="faq-list" style="margin:20px 0 36px;">
+          <details class="faq-item">
+            <summary>Basta la Dichiarazione di Conformità UE del produttore del modulo ESP32/BLE per marcare CE il mio dispositivo?</summary>
+            <p>No. In Unione Europea la Marcatura CE di un modulo radio non si trasferisce automaticamente al prodotto host finale. Il fabbricante del prodotto finito deve redigere una propria Dichiarazione di Conformità UE sotto la Direttiva RED (2014/53/UE) basata su una valutazione tecnica ed evidenze di prova sul sistema completo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quali test si possono generalmente evitare usando un modulo precertificato e integrato correttamente?</summary>
+            <p>Se il modulo è alimentato e utilizzato esattamente nelle condizioni previste dal manuale d'integrazione (stessa antenna o guadagno equivalente, firmware radio bloccato, potenza TX invariata), spesso è possibile riutilizzare i report RF condotti del costruttore del modulo (banda occupata, densità spettrale, stabilità di frequenza) dopo verifica documentale con il laboratorio.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quali test restano praticamente sempre obbligatori sul prodotto host finale?</summary>
+            <p>Vanno eseguiti sul prodotto finito le prove EMC complete (EN 301 489-x: emissioni condotte/irradiate e immunità ESD, Surge, Burst, campi RF), le emissioni spurie radiate con trasmettitore attivo (verifica integrazione antenna/enclosure), la sicurezza elettrica (art. 3.1a, senza soglia minima di tensione) e la valutazione EMF/SAR e cybersecurity RED art. 3.3.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Cosa succede se cambio l'antenna PCB o uso un'antenna esterna con guadagno maggiore?</summary>
+            <p>Cambiare geometria di antenna, pista coplanare, connettore u.FL/SMA o guadagno superiore a quello testato sul modulo modifica la potenza isotropica irradiata equivalente (EIRP) e le emissioni spurie. In questo caso il report radio del modulo non copre più la nuova configurazione e occorre ripetere le verifiche RF radiate e ricalcolare l'esposizione EMF.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Stai integrando un modulo radio nel tuo nuovo prodotto IoT?</h2>
+            <p>Verifica subito le direttive con il wizard gratuito oppure scrivici per una pre-analisi RED/EMC e la revisione dei report del modulo prima di prenotare il laboratorio.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/strumenti/verifica-direttive-ce/" class="btn-primary">Apri Wizard CE</a>
+            <a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it" class="btn-secondary">info@techcomplianceitalia.it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Approfondimenti correlati</div>
+          <h2>Guide e servizi consigliati</h2>
+        </div>
+        <div class="related-grid">
+          <article class="card">
+            <div class="section-tag">EMC &amp; PCB</div>
+            <h3><a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/">Errori EMC su PCB e camera anecoica</a></h3>
+            <p>Layout, masse, filtraggio cavi e compromesso tra EMC e Safety elettrica prima del laboratorio.</p>
+            <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Servizio</div>
+            <h3><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></h3>
+            <p>Pre-analisi normativa, selezione norme armonizzate, piano prove e roadmap completa.</p>
+            <a href="/servizi/marcatura-ce-elettronica-iot/" class="card-link">Vai al servizio &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Cybersecurity</div>
+            <h3><a href="/guide/cyber-resilience-act-red-3-3-guida-pmi/">Cyber Resilience Act e RED 3.3</a></h3>
+            <p>Come preparare SBOM, firmware firmati e requisiti EN 18031 verso il 2027.</p>
+            <a href="/guide/cyber-resilience-act-red-3-3-guida-pmi/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/strumenti/verifica-direttive-ce/">Wizard Direttive CE</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a data-umami-event="click-phone" href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a data-umami-event="click-linkedin" href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

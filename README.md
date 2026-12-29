@@ -20,9 +20,12 @@ Consulenza ingegneristica B2B su tutto il territorio nazionale per PMI manifattu
 - [Errori EMC sul PCB: come superare la camera anecoica](https://www.techcomplianceitalia.it/guide/errori-emc-pcb-come-superare-camera-anecoica/)
 - [Fascicolo Tecnico Marcatura CE: guida completa](https://www.techcomplianceitalia.it/guide/fascicolo-tecnico-marcatura-ce-guida-completa/)
 - [Cyber Resilience Act e RED 3.3: guida per PMI](https://www.techcomplianceitalia.it/guide/cyber-resilience-act-red-3-3-guida-pmi/)
+- [Modulo radio certificato CE: devo rifare i test EMC e RED?](https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/)
 
-### Risorse e policy
+### Strumenti, risorse e policy
+- [Wizard Verifica Direttive CE e Scadenze 2027](https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/)
 - [Checklist Pre-Compliance CE, Macchine e CRA (PDF)](https://www.techcomplianceitalia.it/risorse/checklist-precompliance-ce-cra/)
+- [Repository open-source Checklist CE/EMC/Safety/CRA](https://github.com/Danspado/ce-compliance-checklists-it)
 - [Informativa Privacy](https://www.techcomplianceitalia.it/privacy/)
 
 ## Contatti ufficiali
