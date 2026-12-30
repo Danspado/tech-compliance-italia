@@ -21,6 +21,8 @@ Tech Compliance Italia è uno studio di consulenza ingegneristica B2B rivolto a 
 - [Modulo radio certificato CE: devo rifare i test EMC e RED?](https://www.techcomplianceitalia.it/guide/modulo-radio-certificato-ce-test-emc-red/)
 - [Prova EMC bocciata in camera anecoica: guida al troubleshooting](https://www.techcomplianceitalia.it/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/)
 - [Norme EN per Marcatura CE: EN 55032, 62368-1, 60204-1, 18031 e ISO 13849-1](https://www.techcomplianceitalia.it/guide/norme-en-marcatura-ce-elettronica-macchine/)
+- [Quanto costa la Marcatura CE di una scheda elettronica o IoT? Costi e tempi 2027](https://www.techcomplianceitalia.it/guide/quanto-costa-marcatura-ce-elettronica-iot/)
+- [Caso studio Marcatura CE: Design Review EMC e Safety prima del laboratorio](https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/)
 
 ## Risorse e strumenti gratuiti
 - [Wizard interattivo Verifica Direttive CE e Scadenze 2027](https://www.techcomplianceitalia.it/strumenti/verifica-direttive-ce/)

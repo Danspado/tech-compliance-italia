@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caso studio Marcatura CE: Design Review EMC e Safety prima del laboratorio | TCI</title>
+  <meta name="description" content="Caso studio anonimizzato: come una Design Review preventiva EMC e Safety su un dispositivo elettronico industriale ha risolto 3 criticità prima della camera anecoica, portando al superamento dei test al primo tentativo." />
+  <link rel="canonical" href="https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Tech Compliance Italia" />
+  <meta property="og:title" content="Caso studio Marcatura CE: Design Review EMC e Safety prima del laboratorio | TCI" />
+  <meta property="og:description" content="Come 3 criticità di filtraggio, clearance/creepage e schermatura cavi sono state corrette sul prototipo prima delle prove accreditate, evitando ritardi e costi di re-test." />
+  <meta property="og:url" content="https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/" />
+  <meta property="og:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caso studio Marcatura CE: Design Review EMC e Safety prima del laboratorio | TCI" />
+  <meta name="twitter:description" content="Caso studio anonimizzato: 3 criticità intercettate prima del laboratorio e prove EMC/Safety superate al primo tentativo." />
+  <meta name="twitter:image" content="https://www.techcomplianceitalia.it/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/#article",
+        "headline": "Caso studio Marcatura CE: Design Review EMC e Safety prima del laboratorio",
+        "description": "Caso studio anonimizzato: come una Design Review preventiva EMC e Safety su un dispositivo elettronico industriale ha risolto 3 criticità prima della camera anecoica, portando al superamento dei test al primo tentativo.",
+        "inLanguage": "it-IT",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "mainEntityOfPage": "https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/",
+        "image": "https://www.techcomplianceitalia.it/assets/og-banner.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tech Compliance Italia",
+          "url": "https://www.techcomplianceitalia.it",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.techcomplianceitalia.it/assets/og-banner.jpg"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techcomplianceitalia.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Guide Tecniche", "item": "https://www.techcomplianceitalia.it/guide/" },
+          { "@type": "ListItem", "position": 3, "name": "Caso studio Design Review EMC e Safety", "item": "https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.techcomplianceitalia.it/guide/caso-studio-design-review-emc-safety-pre-compliance/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quali file servono per avviare una Design Review preventiva EMC e Safety?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tipicamente bastano schemi elettrici (PDF), file di layout PCB o viste layer/Gerber, distinta componenti (BOM preliminare con codici di alimentatori, filtri e connettori), architettura meccanica/cablaggio e una breve descrizione funzionale con tensione di alimentazione e ambiente di installazione."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Si può eseguire la Design Review quando il primo prototipo è già stato assemblato?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì. Anche se l'ideale è intervenire prima del rilascio Gerber, una revisione su prototipo assemblato consente comunque di intercettare criticità di filtraggio, cablaggio, schermatura e distanze di isolamento, applicando contromisure mirate prima di prenotare le costose giornate in laboratorio accreditato."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Perché la verifica di pre-compliance non sostituisce il rapporto del laboratorio accreditato?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le misure di pre-compliance servono a ridurre drasticamente il rischio tecnico e verificare il margine rispetto ai limiti normativi, ma la conformità formale da inserire nel Fascicolo Tecnico si basa sui test eseguiti secondo norma presso laboratori attrezzati/accreditati e sulla documentazione completa di prodotto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I casi studio pubblicati contengono dati riservati dei clienti?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Tutti gli esempi operativi condivisi da Tech Compliance Italia sono rigorosamente anonimizzati e privati di riferimenti commerciali, nomi di prodotto, codici interni e dati identificativi dell'azienda cliente."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1d5fa81f-17c1-4dcb-86fa-21f79ef0e4de"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter">
+            <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#FFFFFF" opacity="0.95"/>
+            <path d="M 50,16 L 80,33 L 80,55" stroke="#00A8D6" stroke-width="6"/>
+            <path d="M 80,67 L 50,84 L 30,72" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M 20,67 L 20,33 L 40,21" stroke="#00A8D6" stroke-width="6"/>
+            <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M 50,27 L 70,38.5 M 70,61.5 L 50,73 M 30,61.5 L 30,38.5" stroke="#00A8D6" stroke-width="5.5"/>
+          </g>
+        </svg>
+        <span>Tech Compliance Italia</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Apri menu" />
+      <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+      <nav class="site-nav">
+        <a href="/#servizi">Servizi</a>
+        <a href="/guide/" aria-current="page">Guide Tecniche</a>
+        <a href="/strumenti/verifica-direttive-ce/">Strumenti</a>
+        <a href="/risorse/checklist-precompliance-ce-cra/">Checklist PDF</a>
+        <a href="/#contatti" class="btn-nav">Contattaci</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/guide/">Guide Tecniche</a> &rsaquo; <span aria-current="page">Caso studio Design Review EMC e Safety</span>
+      </nav>
+      <div class="section-tag">Caso Studio Anonimizzato &bull; Tempo di lettura: 7 min</div>
+      <h1>Caso studio Marcatura CE: Design Review EMC e Safety prima del laboratorio</h1>
+      <p>Come l'analisi preventiva di schemi, layout PCB, cablaggi e isolamento elettrico su un dispositivo elettronico industriale ha permesso di correggere 3 criticità ad alto rischio e superare le prove in laboratorio accreditato al primo tentativo.</p>
+      <div class="pills">
+        <span class="pill">Design Review</span>
+        <span class="pill">Pre-Compliance</span>
+        <span class="pill">EMC &amp; Safety</span>
+        <span class="pill">Caso Anonimizzato</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <div class="container article-body">
+
+        <div class="quick-answer">
+          <span class="quick-answer-label">Sintesi del caso</span>
+          <p><strong>Contesto:</strong> PMI manifatturiera italiana con un nuovo dispositivo elettronico industriale (alimentazione di rete + interfaccia di comunicazione) e data di consegna già fissata. Prima di prenotare il laboratorio accreditato sono emerse <strong>3 criticità</strong> (filtraggio ingresso/masse, <em>clearance/creepage</em> su zona alta tensione e terminazione schermo cavo). Corrette sul prototipo e verificate in pre-compliance, le prove ufficiali sono state superate <strong>al primo colpo</strong>, evitando re-test, riprogettazioni d'emergenza e slittamento delle consegne.</p>
+        </div>
+
+        <div class="toc-box">
+          <strong>Indice dei contenuti</strong>
+          <ol>
+            <li><a href="#contesto">Il contesto e il vincolo temporale</a></li>
+            <li><a href="#criticita">Le 3 criticità individuate in Design Review</a></li>
+            <li><a href="#confronto">Prima vs Dopo: azioni correttive e impatto</a></li>
+            <li><a href="#risultato">Verifica pre-compliance e superamento al primo colpo</a></li>
+            <li><a href="#lezioni">4 lezioni replicabili per team R&amp;D e PMI</a></li>
+            <li><a href="#faq">Domande frequenti (FAQ)</a></li>
+          </ol>
+        </div>
+
+        <p style="font-size:0.9rem;color:#475569;"><em>Nota di riservatezza: i dettagli commerciali, l'identità del fabbricante e le specifiche del prodotto sono stati rigorosamente anonimizzati.</em></p>
+
+        <h2 id="contesto">1. Il contesto e il vincolo temporale</h2>
+        <p>Una <strong>PMI manifatturiera italiana</strong> stava completando lo sviluppo di un nuovo dispositivo elettronico industriale alimentato da rete e dotato di interfaccia di comunicazione verso l'esterno. La consegna del primo lotto era già contrattualizzata con il cliente finale: un ritardo nel percorso di Marcatura CE avrebbe comportato conseguenze dirette sulle spedizioni.</p>
+        <p>Il piano iniziale dell'ufficio tecnico era prenotare direttamente le prove EMC e Safety presso un laboratorio accreditato &ldquo;per vedere se passa&rdquo; e gestire eventuali modifiche solo a fronte di un rapporto negativo. Si tratta dell'approccio che espone maggiormente le aziende a costi duplicati, perché in camera anecoica ogni ciclo correttivo richiede rilavorazioni, nuovo tempo macchina e una nuova finestra di prenotazione.</p>
+
+        <h2 id="criticita">2. Le 3 criticità individuate in Design Review</h2>
+        <p>Prima di confermare le giornate di laboratorio è stata svolta una <a href="/servizi/consulenza-emc-design-review/"><strong>Design Review preventiva EMC e Safety</strong></a> completa su schemi elettrici, layout PCB, cablaggi e architettura meccanica. In pochi giorni sono emersi tre problemi ad alta probabilità di bocciatura:</p>
+        <ol class="steps-list">
+          <li>
+            <strong>Filtraggio e percorsi di ritorno sull'alimentazione</strong>
+            Il percorso di ritorno delle correnti di commutazione sulla sezione di ingresso risultava non ottimizzato e privo di un filtraggio adeguato sulle linee di rete. In queste condizioni il rischio di superare i limiti delle emissioni condotte (150 kHz – 30 MHz) in misura LISN è estremamente elevato.
+          </li>
+          <li>
+            <strong>Distanze di isolamento (Clearance e Creepage) insufficienti</strong>
+            In una zona del PCB sottoposta a tensione di rete, le distanze in aria (<em>clearance</em>) e superficiali lungo il dielettrico (<em>creepage</em>) tra primario e circuiti secondari non rispettavano i margini richiesti dalle norme di sicurezza elettrica. Si trattava di una non conformità bloccante per il test di rigidità dielettrica e la conformità LVD.
+          </li>
+          <li>
+            <strong>Schermatura cavi e terminazione dei connettori</strong>
+            La calza del cavo schermato dell'interfaccia di comunicazione era collegata con una terminazione inadatta alle alte frequenze (effetto induttivo parassita), trasformando il cablaggio esterno in una potenziale antenna per le emissioni radiate (30–300 MHz) e in un punto vulnerabile per le scariche elettrostatiche (ESD).
+          </li>
+        </ol>
+
+        <h2 id="confronto">3. Prima vs Dopo: azioni correttive e impatto</h2>
+        <div class="table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Area critica</th>
+                <th>Rischio prima dell'intervento</th>
+                <th>Intervento applicato sul prototipo</th>
+                <th>Impatto operativo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ingresso alimentazione e masse</strong></td>
+                <td>Superamento limiti emissioni condotte (150 kHz – 30 MHz)</td>
+                <td>Aggiunta stadio di filtraggio idoneo e razionalizzazione del percorso di ritorno sul piano di massa</td>
+                <td>Riduzione rumore di modo comune/differenziale già prima della camera</td>
+              </tr>
+              <tr>
+                <td><strong>Zona alta tensione PCB</strong></td>
+                <td>Bocciatura sicurezza elettrica (LVD / prova dielettrica)</td>
+                <td>Ripristino dei margini di <em>clearance</em> e <em>creepage</em> tra primario e secondario con verifica coerenza componenti</td>
+                <td>Eliminata non conformità strutturale bloccante</td>
+              </tr>
+              <tr>
+                <td><strong>Cablaggio e connettore schermato</strong></td>
+                <td>Emissioni radiate 30–300 MHz e blocchi/reset in prova ESD</td>
+                <td>Corretta terminazione dello schermo sul connettore per ridurre l'impedenza verso massa/chassis</td>
+                <td>Migliore robustezza EMC e ripetibilità in produzione</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="risultato">4. Verifica pre-compliance e superamento al primo colpo</h2>
+        <p>Le tre correzioni sono state integrate direttamente sul prototipo con modifiche contenute e controllate su scheda e cablaggio, mantenendo piena coerenza tra schemi, distinta base e documentazione del <a href="/guide/fascicolo-tecnico-marcatura-ce-guida-completa/">Fascicolo Tecnico CE</a>.</p>
+        <p>Una sessione di verifica preliminare (<em>pre-compliance</em>) ha confermato un margine adeguato rispetto ai limiti normativi prima di accedere al laboratorio terzo. Di conseguenza, durante la campagna di prove ufficiale presso il laboratorio accreditato, <strong>i test EMC e Safety sono stati superati al primo tentativo</strong>, evitando:</p>
+        <ul>
+          <li>settimane di ritardo legate a una riprogettazione d'emergenza e alla ricerca di un nuovo slot in laboratorio;</li>
+          <li>costi duplicati di camera anecoica, prove di regressione e trasferte tecniche;</li>
+          <li>slittamento della data di consegna già impegnata con il cliente finale.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Equilibrio EMC e Safety:</strong> una modifica fatta unicamente per abbassare un picco elettromagnetico può violare le distanze di isolamento o le correnti di dispersione ammesse dalla sicurezza elettrica. Analizzare EMC e Safety insieme nella stessa Design Review è l'unico modo per arrivare a soluzioni realmente producibili e conformi.
+        </div>
+
+        <h2 id="lezioni">5. 4 lezioni replicabili per team R&amp;D e PMI</h2>
+        <div class="checklist-box">
+          <h3>Cosa applicare al prossimo prodotto prima della prenotazione laboratorio</h3>
+          <ul>
+            <li><strong>Pianifica la conformità in fase di progetto:</strong> la Marcatura CE non si aggiunge a prodotto finito; inserire i vincoli di massa, filtraggio e isolamento nello schematico e nel layout costa una frazione rispetto alla correzione tardiva.</li>
+            <li><strong>Verifica insieme EMC e sicurezza elettrica:</strong> ogni filtro EMI, condensatore Y o schermo metallico va controllato anche sotto il profilo di <em>clearance</em>, <em>creepage</em> e sicurezza LVD.</li>
+            <li><strong>Cura i cablaggi quanto il PCB:</strong> nelle apparecchiature industriali i cavi di alimentazione e comunicazione sono spesso il percorso dominante sia in emissione irradiata sia in immunità ESD/EFT.</li>
+            <li><strong>Allinea la documentazione fin dal prototipo:</strong> qualsiasi correzione adottata per superare le prove deve essere riflessa in schemi, BOM critica, istruzioni di montaggio e Fascicolo Tecnico.</li>
+          </ul>
+        </div>
+
+        <p>Vuoi approfondire come impostare il budget ed evitare i costi duplicati in laboratorio? Leggi la guida su <a href="/guide/quanto-costa-marcatura-ce-elettronica-iot/"><strong>costi e tempi della Marcatura CE</strong></a>, oppure scarica subito la <a href="/risorse/checklist-precompliance-ce-cra/"><strong>Checklist Pre-Compliance CE &amp; CRA (PDF gratuito)</strong></a>. Per gli errori più ricorrenti sul PCB consulta invece la guida dedicata alle <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/"><strong>prove in camera anecoica</strong></a>.</p>
+
+        <h2 id="faq">6. Domande frequenti (FAQ)</h2>
+        <div class="faq-list" style="margin:20px 0 36px;">
+          <details class="faq-item">
+            <summary>Quali file servono per avviare una Design Review preventiva EMC e Safety?</summary>
+            <p>Tipicamente bastano schemi elettrici (PDF), file di layout PCB o viste layer/Gerber, distinta componenti (BOM preliminare con codici di alimentatori, filtri e connettori), architettura meccanica/cablaggio e una breve descrizione funzionale con tensione di alimentazione e ambiente di installazione.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Si può eseguire la Design Review quando il primo prototipo è già stato assemblato?</summary>
+            <p>Sì. Anche se l'ideale è intervenire prima del rilascio Gerber, una revisione su prototipo assemblato consente comunque di intercettare criticità di filtraggio, cablaggio, schermatura e distanze di isolamento, applicando contromisure mirate prima di prenotare le costose giornate in laboratorio accreditato.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Perché la verifica di pre-compliance non sostituisce il rapporto del laboratorio accreditato?</summary>
+            <p>Le misure di pre-compliance servono a ridurre drasticamente il rischio tecnico e verificare il margine rispetto ai limiti normativi, ma la conformità formale da inserire nel Fascicolo Tecnico si basa sui test eseguiti secondo norma presso laboratori attrezzati/accreditati e sulla documentazione completa di prodotto.</p>
+          </details>
+          <details class="faq-item">
+            <summary>I casi studio pubblicati contengono dati riservati dei clienti?</summary>
+            <p>No. Tutti gli esempi operativi condivisi da Tech Compliance Italia sono rigorosamente anonimizzati e privati di riferimenti commerciali, nomi di prodotto, codici interni e dati identificativi dell'azienda cliente.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Stai per portare una nuova scheda o un prodotto in laboratorio?</h2>
+            <p>Una Design Review preventiva mirata su schemi, PCB e cablaggi riduce drasticamente il rischio di re-test e ritardi. Consulenza ingegneristica B2B su tutta Italia (non laboratorio accreditato).</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/servizi/consulenza-emc-design-review/" class="btn-primary">Richiedi Design Review</a>
+            <a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it" class="btn-secondary">info@techcomplianceitalia.it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Approfondimenti correlati</div>
+          <h2>Guide e strumenti consigliati</h2>
+        </div>
+        <div class="related-grid">
+          <article class="card">
+            <div class="section-tag">Budget &amp; Tempi</div>
+            <h3><a href="/guide/quanto-costa-marcatura-ce-elettronica-iot/">Quanto costa la Marcatura CE</a></h3>
+            <p>Voci di spesa, tempistiche indicative 2027 e differenza tra consulente, laboratorio e Organismo Notificato.</p>
+            <a href="/guide/quanto-costa-marcatura-ce-elettronica-iot/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">EMC &amp; PCB</div>
+            <h3><a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/">Errori EMC su PCB e camera anecoica</a></h3>
+            <p>Prevenzione in fase di layout: piani di riferimento, filtri EMI, cablaggi e compromesso EMC/Safety.</p>
+            <a href="/guide/errori-emc-pcb-come-superare-camera-anecoica/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="section-tag">Troubleshooting</div>
+            <h3><a href="/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/">Prova EMC bocciata: guida al troubleshooting</a></h3>
+            <p>Matrice diagnostica e metodo in 5 step per emissioni radiate, condotte, ESD, EFT/Burst e Surge.</p>
+            <a href="/guide/prova-emc-bocciata-troubleshooting-emissioni-esd/" class="card-link">Leggi la guida &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Tech Compliance Italia</h4>
+        <p>Consulenza tecnica B2B per PMI manifatturiere, uffici R&amp;D, costruttori di macchine e startup hardware su tutto il territorio nazionale. Supporto dalla Design Review fino al Fascicolo Tecnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servizi</h4>
+        <ul>
+          <li><a href="/servizi/marcatura-ce-elettronica-iot/">Marcatura CE Elettronica e IoT</a></li>
+          <li><a href="/servizi/consulenza-emc-design-review/">Consulenza EMC e Design Review</a></li>
+          <li><a href="/servizi/regolamento-macchine-2023-1230/">Regolamento Macchine 2023/1230</a></li>
+          <li><a href="/servizi/cybersecurity-red-cra/">Cybersecurity RED e CRA</a></li>
+          <li><a href="/servizi/fascicolo-tecnico-analisi-rischi/">Fascicolo Tecnico e Analisi Rischi</a></li>
+          <li><a href="/servizi/dispositivi-medicali-mdr/">Dispositivi Medicali MDR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guide &amp; Contatti</h4>
+        <ul>
+          <li><a href="/guide/">Guide Tecniche</a></li>
+          <li><a href="/strumenti/verifica-direttive-ce/">Wizard Direttive CE</a></li>
+          <li><a href="/strumenti/generatore-dichiarazione-conformita-ue/">Generatore DoC UE</a></li>
+          <li><a href="/risorse/checklist-precompliance-ce-cra/">Checklist Pre-Compliance PDF</a></li>
+          <li><a data-umami-event="click-email" href="mailto:info@techcomplianceitalia.it">info@techcomplianceitalia.it</a></li>
+          <li><a data-umami-event="click-phone" href="tel:+393928906731">+39 392 890 6731</a></li>
+          <li><a data-umami-event="click-linkedin" href="https://www.linkedin.com/company/tech-compliance-italia/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="/privacy/">Informativa Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tech Compliance Italia. Tutti i diritti riservati.</span>
+      <span>Consulenza ingegneristica B2B &bull; Non è un laboratorio accreditato né un Organismo Notificato.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
